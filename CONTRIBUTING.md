@@ -39,10 +39,9 @@ From that checkout's repository root:
 ```bash
 git status --short
 npm ci --prefix frontend/lib
-npm ci --prefix mcp/core
-npm ci --prefix mcp/server
-npm run build:plugin-runtime --prefix mcp/server
-sha256sum mcp/server/dist/marv-api-runtime-v<version>.zip
+npm ci --prefix mcp
+npm run build:plugin-runtime --prefix mcp
+sha256sum mcp/dist/marv-api-runtime-v<version>.zip
 git rev-parse HEAD
 ```
 
