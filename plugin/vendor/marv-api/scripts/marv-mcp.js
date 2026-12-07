@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// MCP entry point: source in a checkout, bundled runtime in a release; diagnostics stay on stderr.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
