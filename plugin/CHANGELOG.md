@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0 — 2026-12-07
+
+Bundles MCP Runtime 0.3.0.
+
+### Fixed
+
+- AFDB fetch now works without rejection.
+- Forwarding hits from NMR ensemble, assembly multimer, pdb folddisco all now work.
+
 ## 2.1.2 — 2026-09-19
 
 Analysis-output fixes; the bundled MCP runtime remains 0.2.0.

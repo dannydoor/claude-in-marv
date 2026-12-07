@@ -1,6 +1,6 @@
 {
   "name": "claude-in-marv",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "description": "Analyze protein structures with Steinegger Lab tools.",
   "author": {
     "name": "Steinegger Lab"
