@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "marv-api",
   "display_name": "Marv API",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Run Steinegger Lab tools, chain them, and produce inspectable result artifacts.",
   "author": {
     "name": "Steinegger Lab",
