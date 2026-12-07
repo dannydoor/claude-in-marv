@@ -27,6 +27,7 @@ function repository() {
         '/plugin install claude-in-marv@steinegger-lab',
         '[Download `marv-api-v0.0.0.mcpb`](https://github.com/old-owner/old-plugin/releases/download/v0.0.0/marv-api-v0.0.0.mcpb)',
         'Plugin 0.0.0 requires MCPB 0.0.0.',
+        'You can alternatively [download the `.plugin` file](https://github.com/old-owner/old-plugin/releases/download/v0.0.0/claude-in-marv-v0.0.0.plugin) from the same release.',
     ].join('\n'));
     return root;
 }
@@ -45,6 +46,8 @@ test('release metadata follows the manifest, runtime provenance and selected rep
     const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
     assert.match(readme, new RegExp(`github\\.com/${REPOSITORY}/releases/download/v${PLUGIN_VERSION}/`));
     assert.match(readme, new RegExp(`Plugin ${PLUGIN_VERSION} requires MCPB ${MCP_VERSION}\\.`));
+    assert.ok(readme.includes(
+        `https://github.com/${REPOSITORY}/releases/download/v${PLUGIN_VERSION}/claude-in-marv-v${PLUGIN_VERSION}.plugin`));
     assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'mcpb', 'manifest.json'))).version, MCP_VERSION);
 });
 
@@ -57,4 +60,5 @@ test('stale release inputs are rejected from values supplied at run time', () =>
     assert.ok(errors.some(error => /tag must equal/.test(error)));
     assert.ok(errors.some(error => /CHANGELOG must date/.test(error)));
     assert.ok(errors.some(error => /marketplace add new-owner\/new-plugin/.test(error)));
+    assert.ok(errors.some(error => /new-owner\/new-plugin\/releases\/download\/v7\.8\.9\/claude-in-marv-v7\.8\.9\.plugin/.test(error)));
 });

@@ -46,7 +46,7 @@ Cowork needs two installations because its cloud session does not execute the MC
 Plugin 2.2.0 requires MCPB 0.3.0.
 Both installable files are produced from the same checked-in MCP runtime and published together.
 
-You can alternatively [download the `.plugin` file](https://github.com/dannydoor/claude-in-marv/releases/download/v2.1.2/claude-in-marv-v2.1.2.plugin) from the same release and upload it from the Plugins page.
+You can alternatively [download the `.plugin` file](https://github.com/dannydoor/claude-in-marv/releases/download/v2.2.0/claude-in-marv-v2.2.0.plugin) from the same release and upload it from the Plugins page.
 
 ### Local checkout
 

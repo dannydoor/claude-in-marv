@@ -31,6 +31,7 @@ export function releaseMetadataErrors({ repositoryRoot, tag, repository }) {
         `/plugin marketplace add ${repository}`,
         '/plugin install claude-in-marv@steinegger-lab',
         `https://github.com/${repository}/releases/download/v${manifest.version}/marv-api-v${provenance.version}.mcpb`,
+        `https://github.com/${repository}/releases/download/v${manifest.version}/${manifest.name}-v${manifest.version}.plugin`,
         `Plugin ${manifest.version} requires MCPB ${provenance.version}.`,
     ]) {
         if (!readme.includes(command)) errors.push(`README is missing the public install command: ${command}`);
