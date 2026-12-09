@@ -1,6 +1,6 @@
 ---
 name: foldmason-conserved-site
-description: Use for finding conserved positions in a FoldMason alignment and what sits there: ranked columns (msa/column-ranking), their residues (msa/column-composition, msa/column-residues), 3D spread (msa/compactness) and PDB author numbers (msa/author-numbering).
+description: Use for finding conserved positions in a FoldMason alignment and what sits there: columns ranked by quality or conservation (msa/column-ranking), their residues (msa/column-composition, msa/column-residues), 3D spread (msa/compactness) and PDB author numbers (msa/author-numbering).
 ---
 
 # foldmason-conserved-site
@@ -21,7 +21,7 @@ On cloud Cowork, stage the exported descriptor files with `device_stage_files` (
 
 ## Default workflow
 
-1. Run `msa/column-ranking` to order columns by conservation score, with column index as the deterministic tie-break.
+1. Run `msa/column-ranking` to order columns by quality, or by conservation score with `--sort conservation`, with column index as the deterministic tie-break.
 2. Run `msa/column-composition` for shortlisted columns and inspect the reference residue, consensus, residue frequencies, property vector, occupancy, and conservation state before choosing.
 3. Use `msa/column-residues` when gaps or member-specific residue mappings could change the interpretation.
 4. Run `msa/compactness` for chosen columns only when coordinates and a residue map exist, and use it as supporting geometry rather than a selection gate ([compactness interpretation](../references/interpretation.md#compactness-interpretation)).
@@ -29,7 +29,15 @@ On cloud Cowork, stage the exported descriptor files with `device_stage_files` (
 6. Join results by `column`, keeping it as the 0-based machine value and using `oneBased` for display only; `pairwise.tsv` names each residue by its exported label and carries `aColumn`/`bColumn` for that join.
 7. To report chosen columns in a PDB file's own residue numbering, run `msa/author-numbering` with that structure and query `numbering.tsv` for rows where `agrees` is not `true`; a sequence mismatch is an error, not a weak result ([residue-map labels](../references/artifact-contract.md#file-formats)).
 
-Property vectors, modal fraction, occupancy and geometry inform interpretation; they do not alter the score order or establish a functional site.
+The two measures read conservation from two angles.
+The conservation score asks which physico-chemical properties every member keeps, in steps up to shared chemistry and identity, and `positive` and `negative` name them.
+Quality asks how acceptable the substitutions are: high when members keep the residue or exchange it for a commonly accepted one, and lowered gradually by costly exchanges and gaps.
+The conservation score is the stricter measure: in a small alignment one unlike residue can cut it sharply, and gaps in a quarter of entries zero it, while quality falls in proportion.
+Rank by quality to shortlist positions, then check with the conservation score and property vectors whether every member keeps the chemistry; a high-quality column with a low score has an outlier member, which `msa/column-composition` or `msa/column-residues` identifies and the report names.
+Neither is a statistical test, and near-duplicate members inflate both, so read them with the member set from QC.
+`conservationScore` is an integer 0–11 counting the amino-acid properties a column's residues share, with 10 for every property and 11 for identity; it is 0 once a quarter of entries are gaps.
+`quality` runs 0–1: the mean BLOSUM62 score over the column's residue pairs, each divided by the larger self-score of the pair, times occupancy, so gaps lower it gradually and an identical column with gaps scores below 1.
+Property vectors, modal fraction, occupancy and geometry inform interpretation; they do not alter the chosen order or establish a functional site.
 Conservation may reflect structural maintenance, biological function, or both, and these measurements do not separate those causes automatically.
 Inspect a small bounded TSV in full or use header-based filters for a large column table, and never name a candidate without printing its row.
 

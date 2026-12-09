@@ -170,15 +170,22 @@ export async function runSubcommand(spec, argv) {
     if (spec.against === true) context.against = secondSide(spec, given, warnings, checkedRoots);
     // Only two-artifact runs can carry lineage intermediates.
     if (spec.against === true) context.via = intermediates(given, checkedRoots);
-    // Re-rank only on a field whose semantics the artifact declares.
+    // Re-rank only on a field the subcommand names, or else one whose semantics the artifact declares.
     const sortField = given.get('sort') ?? null;
-    if (sortField !== null && !Object.hasOwn(context.metricSemantics, sortField)) {
+    if (sortField !== null && spec.sortValues !== undefined && !spec.sortValues.includes(sortField)) {
+        refuse('this subcommand cannot rank by that field', {
+            requested: sortField, accepted: [...spec.sortValues],
+        });
+    }
+    if (sortField !== null && spec.sortValues === undefined
+        && !Object.hasOwn(context.metricSemantics, sortField)) {
         refuse('this result declares no semantics for that field', {
             requested: sortField, declared: Object.keys(context.metricSemantics).sort(),
         });
     }
     // Declaring the field is not declaring an ordering.
-    if (sortField !== null && !usableDirection(context.metricSemantics[sortField]?.direction)) {
+    if (sortField !== null && spec.sortValues === undefined
+        && !usableDirection(context.metricSemantics[sortField]?.direction)) {
         refuse('this result declares no usable ranking direction for that field', {
             requested: sortField,
             declared: context.metricSemantics[sortField]?.direction ?? null,

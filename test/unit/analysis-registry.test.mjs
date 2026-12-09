@@ -282,11 +282,49 @@ test('column ranking preserves property vectors without turning them into anothe
         { rank: 1, column: 0, positive: ['hydrophobic', 'aromatic'], negative: ['!positive'] },
         { rank: 2, column: 1, positive: ['polar', 'small'], negative: ['!hydrophobic'] },
     ]);
-    assert.deepEqual(result.tables['columns-ranked'].header.slice(4, 7),
-        ['conservationScore', 'positive', 'negative']);
+    assert.deepEqual(result.tables['columns-ranked'].header.slice(4, 8),
+        ['conservationScore', 'quality', 'positive', 'negative']);
     assert.equal(result.tables['columns-ranked'].rows[0].positive, 'hydrophobic aromatic');
     assert.equal(result.tables['columns-ranked'].rows[1].negative, '!hydrophobic');
     assert.match(result.summary.claim, /selecting residues remains an explicit decision/);
+});
+
+test('column ranking orders by quality by default and by conservation score on request', async () => {
+    const root = tmp('column-quality-');
+    fs.writeFileSync(path.join(root, 'entries.json'), JSON.stringify({
+        totalEntries: 2,
+        columns: 2,
+        entries: [
+            { index: 0, name: 'query', residueCount: 2, alignedLength: 2 },
+            { index: 1, name: 'hit', residueCount: 2, alignedLength: 2 },
+        ],
+    }));
+    const columns = [
+        { column: 0, occupancy: 1, quality: 0.25, conservation: { score: 7 },
+            consensus: { nonGapCount: 2, glyph: 'L', modalFractionNonGap: 0.5, letters: [] } },
+        { column: 1, occupancy: 1, quality: 0.9, conservation: { score: 4 },
+            consensus: { nonGapCount: 2, glyph: 'S', modalFractionNonGap: 0.5, letters: [] } },
+    ];
+    fs.writeFileSync(path.join(root, 'columns.jsonl'), `${columns.map(JSON.stringify).join('\n')}\n`);
+    const run = args => columnRanking.run({
+        root,
+        roles: {
+            'msa-entries': { present: true, units: [{ path: 'entries.json' }] },
+            'msa-columns': { present: true, units: [{ path: 'columns.jsonl' }] },
+        },
+        warnings: new Warnings(),
+        top: null,
+        args,
+    });
+
+    const byQuality = await run(new Map());
+    assert.equal(byQuality.summary.rankingField, 'quality');
+    assert.deepEqual(byQuality.summary.ranked.map(entry => [entry.column, entry.quality]), [[1, 0.9], [0, 0.25]]);
+    assert.equal(byQuality.tables['columns-ranked'].rows[0].quality, 0.9);
+    const byScore = await run(new Map([['sort', 'conservation']]));
+    assert.equal(byScore.summary.rankingField, 'conservationScore');
+    assert.deepEqual(byScore.summary.ranked.map(entry => entry.column), [0, 1]);
+    assert.deepEqual(columnRanking.sortValues, ['quality', 'conservation']);
 });
 
 test('column composition describes selected columns without proposing a motif', async () => {

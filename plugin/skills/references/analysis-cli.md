@@ -30,6 +30,7 @@ Undeclared flags are refused rather than ignored.
 | `--db <index-or-id>` | `hit/*` | choose a database from an artifact without an alignment roster |
 | `--taxon <NCBI-tax-id>` | `hit/phyletic` | emit hits assigned to that taxon or a descendant through the exported taxonomy tree |
 | `--sort <field>` `--top <n>` | `hit/table` | alternative ranking; rows shown per database |
+| `--sort quality\|conservation` | `msa/column-ranking` | ranking field, `quality` by default |
 | `--top <n>` | `msa/blocks`, `msa/column-ranking`, `folddisco/shortlist` | rows / columns shown |
 | `--columns <list>` | `msa/compactness`, `msa/column-composition`, `msa/column-residues`, `msa/author-numbering` | required candidate columns |
 | `--reference <name>` | `msa/compactness` | required geometry entry name |

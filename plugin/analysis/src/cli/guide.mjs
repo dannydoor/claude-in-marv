@@ -26,7 +26,10 @@ export const GUIDE = Object.freeze({
     'msa/qc': { summary: 'alignment-wide occupancy, conservation and identity', skill: 'foldmason-qc', tools: ALIGNMENT },
     'msa/member-audit': { summary: 'per-member gaps, outliers and near-duplicates', skill: 'foldmason-qc', tools: ALIGNMENT },
     'msa/blocks': { summary: 'column blocks carried by the same members', skill: 'foldmason-qc', tools: ALIGNMENT },
-    'msa/column-ranking': { summary: 'columns ranked by conservation', skill: 'foldmason-conserved-site', tools: ALIGNMENT },
+    'msa/column-ranking': {
+        summary: 'columns ranked by quality, or by conservation score (--sort conservation)',
+        skill: 'foldmason-conserved-site', tools: ALIGNMENT,
+    },
     'msa/column-composition': {
         summary: 'residue make-up of chosen columns, read in one entry',
         skill: 'foldmason-conserved-site', tools: ALIGNMENT, needs: ['columns', 'entry'],

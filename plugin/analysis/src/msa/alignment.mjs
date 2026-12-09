@@ -112,6 +112,8 @@ export async function loadColumns(context, roster) {
         if (!isFractionValue(occupancy)) { note('occupancy is outside 0-1', index); occupancy = null; }
         let score = conservation.score;
         if (!isCount(score, CONSERVATION_MAX)) { note('the conservation score is off its scale', index); score = null; }
+        let quality = row.quality ?? null;
+        if (quality !== null && !isFractionValue(quality)) { note('quality is outside 0-1', index); quality = null; }
         if (nonGapCount === null || occupancy === null) continue;
 
         const letters = Array.isArray(consensus.letters)
@@ -130,6 +132,7 @@ export async function loadColumns(context, roster) {
             occupancy,
             nonGapCount,
             score,
+            quality,
             glyph: typeof consensus.glyph === 'string' ? consensus.glyph : '',
             modalFraction: isFractionValue(consensus.modalFractionNonGap) ? consensus.modalFractionNonGap : null,
             letters,

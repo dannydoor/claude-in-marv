@@ -69,7 +69,7 @@ function summarizeIdentity(matrix) {
 }
 
 const table = columns => ({
-    header: ['column', 'oneBased', 'occupancy', 'nonGapCount', 'conservationScore', 'isIdentity',
+    header: ['column', 'oneBased', 'occupancy', 'nonGapCount', 'conservationScore', 'quality', 'isIdentity',
         'isFullyConserved', 'consensusGlyph', 'modalFraction', 'lddt'],
     rows: columns.map(column => ({
         column: column.column,
@@ -77,6 +77,7 @@ const table = columns => ({
         occupancy: round(column.occupancy, 4),
         nonGapCount: column.nonGapCount,
         conservationScore: column.score ?? '',
+        quality: column.quality === null ? '' : round(column.quality, 6),
         isIdentity: column.isIdentity,
         isFullyConserved: column.isFullyConserved,
         consensusGlyph: column.glyph,

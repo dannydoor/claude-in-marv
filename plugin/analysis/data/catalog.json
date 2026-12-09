@@ -111,7 +111,7 @@
     },
     {
       "name": "msa/column-ranking",
-      "summary": "columns ranked by conservation",
+      "summary": "columns ranked by quality, or by conservation score (--sort conservation)",
       "skill": "foldmason-conserved-site",
       "tools": [
         "foldmason"

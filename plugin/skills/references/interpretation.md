@@ -114,10 +114,10 @@ Preserve all attempted result URLs and interpret whether the declared limitation
 
 | Output | Columns and values |
 |---|---|
-| `columns.tsv` | 0-based `column`, display-only `oneBased`; `occupancy`; `nonGapCount`; `conservationScore`; identity booleans; `consensusGlyph`; `modalFraction`; `lddt`. |
+| `columns.tsv` | 0-based `column`, display-only `oneBased`; `occupancy`; `nonGapCount`; `conservationScore`; `quality`; identity booleans; `consensusGlyph`; `modalFraction`; `lddt`. |
 | `members.tsv` | Entry `index`, `name`, `residueCount`; occupied-column count and fraction; `gapFraction`; amino-acid `consensusAgreement`. |
 | `blocks.tsv` | Inclusive 0-based `from`/`to`, display range `oneBased`, `length`, support count, occupancy minimum/mean/maximum, and semicolon-separated `carriers`. |
-| `columns-ranked.tsv` | `rank`; column indices and `glyph`; `conservationScore`; space-separated `positive`/`negative` properties; identity booleans; occupancy, support, modal fraction, `lddt`, and entropy. |
+| `columns-ranked.tsv` | `rank`; column indices and `glyph`; `conservationScore`; `quality`; space-separated `positive`/`negative` properties; identity booleans; occupancy, support, modal fraction, `lddt`, and entropy. |
 | `pairwise.tsv` | Exported reference-entry residue labels `a` and `b` with their 0-based `aColumn` and `bColumn`, and Cα `distanceA` in ångström. |
 | `column-composition.tsv` | Column indices, `entryName`, `status`, reference and consensus glyphs, identity and conservation fields, properties, group codes, unmapped properties, and `letters` as `glyph:count:fraction`. |
 | `column-residues.tsv` | Each selected column across every alignment member: entry index and name, amino-acid glyph, gap state, 0-based modelled `residueIndex`, and exported residue `label`. |
@@ -125,10 +125,18 @@ Preserve all attempted result URLs and interpret whether the declared limitation
 
 ## msa-metric-interpretation
 
+The two column measures read conservation from two angles, after Jalview's Conservation and Quality annotations.
+The conservation score, from the AMAS method (Livingstone and Barton, 1993), tells which physico-chemical properties every member keeps: identity scores highest, then substitutions within one physico-chemical class, then columns that keep fewer properties.
+Quality tells how acceptable the observed substitutions are: Jalview describes it as inversely related to the average BLOSUM62 cost of the column's substitution pairs, so it is high when members keep a residue or exchange it for a commonly accepted one and low when the exchanges are costly.
+Quality is the more continuous and more tolerant measure: it separates columns that share a conservation score and falls in proportion to unlike residues and gaps, while the conservation score can drop sharply for one unlike residue in a small alignment and drops to 0 at a quarter of gaps.
+Both are descriptive rather than statistical, and both rise when near-duplicate members dominate the alignment.
 `conservationScore` is an integer 0–11, not a probability: 0–9 counts conserved property constraints, 10 is full property conservation without identity, and 11 is amino-acid identity.
 The amino-acid score becomes 0 when at least 25% of entries are gaps, and residue types present in no more than `floor(3% of entries)` do not define its property set.
 `positive` names properties shared by retained residue types; `negative` names properties absent from all of them.
-Use score for order, then inspect property vectors, occupancy, reference glyph, modal fraction, and relevant geometry before choosing a column.
+`quality` is 0–1, not a probability: the mean BLOSUM62 score over every pair of residues in the column, each divided by the larger self-score of the pair, multiplied by occupancy; a column with fewer than two residues scores 0.
+Unlike Jalview's display, quality is not rescaled across columns, so 1 means the same residue in every entry and values compare across alignments of similar membership.
+Rank by quality to shortlist positions, and check with the conservation score and property vectors whether every member keeps the chemistry; a high-quality column with a low score has an outlier member to name.
+Before choosing a column, inspect property vectors, occupancy, reference glyph, modal fraction, and relevant geometry.
 Conservation may reflect structural maintenance, biological function, or both; these measurements do not identify the cause automatically.
 Interpret amino-acid chemistry only from the AA representation; 3Di supports structural-alphabet and gap-pattern observations.
 `nonGapCount` is support depth; `lddt` and `modalFraction` may be empty when the export supplies no usable value.

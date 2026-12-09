@@ -5,6 +5,7 @@
 ### Added
 
 - `analysis/data/catalog.json` lists every analysis subcommand with what it is for, its skill, the result tools and roles it reads, and the flags it needs. The plugin's launcher passes it to the Marv API server as `MARV_ANALYSIS_CATALOG`; a server that reads it suggests the fitting analyses with each export. Under Claude Code, which runs those commands on the same machine, the launcher also passes the CLI's path as `MARV_ANALYSIS_CLI`.
+- `msa/column-ranking` ranks columns by the export's quality statistic, which tolerates a single unlike residue and a few gaps, and by the stricter conservation score with `--sort conservation`; `columns.tsv` and `columns-ranked.tsv` report `quality`. The `foldmason-conserved-site` skill and the interpretation reference explain and define both measures.
 
 ### Changed
 
