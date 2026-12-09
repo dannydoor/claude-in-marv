@@ -78,7 +78,6 @@ Analysis runs write `result.json`, named TSV files and provenance into a new run
 
 ```text
 .claude-plugin/  marketplace metadata for this repository
-mcpb/            Desktop-extension manifest and installation notes
 plugin/          the complete installable Claude plugin payload
 test/            focused interface, safety and release tests
 tools/           repository checks and verified packaging

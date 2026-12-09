@@ -60,19 +60,17 @@ npm run import:mcp -- \
 The importer records `source.kind: local-build`, a null upstream tag, the commit, the artifact digest and every vendored file digest.
 Regular CI and release jobs package the checked-in files and never fetch from MMseqs2-App.
 For a reviewed update, tag the accepted MMseqs2-App commit as `mcp-v<version>` and manually run `sync-mcp-runtime.yml` with that tag.
-The workflow checks out the tagged source, verifies the server version, builds and imports the runtime, synchronizes MCPB and README metadata, and opens a review pull request rather than changing the default branch directly.
-It then verifies both distributions in the update workflow; subsequent human changes to the pull request are checked by regular pull-request CI.
+The workflow checks out the tagged source, verifies the server version, builds and imports the runtime, synchronizes the README metadata, and opens a review pull request rather than changing the default branch directly.
+It then verifies the plugin in the update workflow; subsequent human changes to the pull request are checked by regular pull-request CI.
 Its provenance uses `source.kind: source-build` and records both the source tag and resolved commit; no GitHub Release is implied.
 The workflow never force-pushes an existing update branch, so add contract, skill and changelog changes to the generated pull request without rerunning that tag.
 
-The plugin runtime is also the executable payload of the Desktop `.mcpb`.
-It contains exactly the entry point, a `server.mjs` with the MCP SDK and all other dependencies bundled, `package.json`, `LICENSE`, and generated third-party notices.
+The plugin runtime contains exactly the entry point, a `server.mjs` with the MCP SDK and all other dependencies bundled, `package.json`, `LICENSE`, and generated third-party notices.
 This keeps SDK examples, types, and an installed `node_modules` tree out of the plugin payload without dropping dependency attribution.
-The repository adds only `mcpb/manifest.json`, `mcpb/README.md` and the analysis catalog, as `analysis-catalog.json`, when packaging the separate Desktop artifact.
 
 The importer changes `.mcp.json`, `mcp-version.json`, the plugin manifest and the exact five files under `vendor/marv-api/` as one reviewed change.
 `.mcp.json` passes the server no settings: Cowork drops a plugin server that references `${user_config.*}`, so the launcher reads the environment, then `~/.marv/config.json`, then the defaults.
-`GITHUB_REPOSITORY=OWNER/REPOSITORY npm run sync:mcp-metadata` then aligns the MCPB manifest version and the README's `.plugin` download link.
+`GITHUB_REPOSITORY=OWNER/REPOSITORY npm run sync:mcp-metadata` then aligns the README's `.plugin` download link.
 
 ## Manual plugin release
 
@@ -82,15 +80,14 @@ After importing the runtime, validate and build on Linux:
 npm test
 npm run check
 claude plugin validate ./plugin
-npm run package:all
+npm run package
 sha256sum dist/claude-in-marv-v<cur_version>.plugin
-sha256sum dist/marv-api-v<mcp_version>.mcpb
 ```
 
-Each packager checks the archived member list and compares every member with its reviewed source.
+The packager checks the archived member list and compares every member with its reviewed source.
 If the release workflow is rerun for an existing tag, it verifies the published checksums and compares member names and contents while ignoring ZIP metadata; matching assets succeed without replacing the existing release.
 
 Marketplace installation uses the checked-in `plugin/` directory; the `.plugin` file is a separate direct-install artifact.
 
 A public tag must equal the plugin manifest version; `npm run check:release -- v<cur_version>` checks that metadata and the bundled runtime.
-The manual release workflow publishes the plugin and matching Desktop MCPB together from the checked-in runtime.
+The manual release workflow publishes the plugin from the checked-in runtime.

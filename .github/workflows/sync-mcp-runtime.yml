@@ -116,7 +116,7 @@ jobs:
             exit 1
           fi
           git checkout -b "$branch"
-          git add README.md mcpb/manifest.json \
+          git add README.md \
             plugin/.claude-plugin/plugin.json plugin/.mcp.json plugin/mcp-version.json plugin/vendor
           git diff --cached --quiet && { echo "No runtime change to propose"; exit 0; }
           git commit -m "Update bundled MCP server to ${VERSION}"
@@ -134,4 +134,4 @@ jobs:
         run: |
           npm test
           npm run check
-          npm run package:all
+          npm run package
