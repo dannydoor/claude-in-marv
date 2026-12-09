@@ -11,7 +11,8 @@ const ROOT = path.resolve(HERE, '../..');
 const SOURCE = path.join(ROOT, 'plugin', 'scripts', 'start-marv-api.mjs');
 
 function stagedLauncher(layout = 'scripts', { analysis = false } = {}) {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'foldseek-mcp-launcher-'));
+    // Node runs the launcher from its real path, so compare against the temp folder's real path
+    const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'foldseek-mcp-launcher-')));
     const launcher = path.join(root, 'scripts', 'start-marv-api.mjs');
     const entry = path.join(root, 'vendor', 'marv-api', layout, 'marv-mcp.js');
     fs.mkdirSync(path.dirname(launcher), { recursive: true });
