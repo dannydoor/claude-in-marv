@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `analysis/data/catalog.json` lists every analysis subcommand with what it is for, its skill, the result tools and roles it reads, and the flags it needs. The plugin's launcher passes it to the Marv API server as `MARV_ANALYSIS_CATALOG`, with the CLI path as `MARV_ANALYSIS_CLI`, and the Desktop extension ships it as `analysis-catalog.json`; a server that reads it suggests the fitting analyses with each export.
+
+### Changed
+
+- Skill descriptions name the tasks and analysis subcommands each skill covers; `msa/author-numbering` belongs to `foldmason-conserved-site`.
+- `foldseek-analyze` needs only `--artifact-root` for a Marv export: `--shared-root` defaults to the directory holding `exports/`, and `--out` to a new temporary directory reported as `out`.
+- `foldseek-analyze` without a subcommand lists every subcommand with what it is for.
+
 ## 2.2.0 — 2026-12-07
 
 Bundles MCP Runtime 0.3.0.

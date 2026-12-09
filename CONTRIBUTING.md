@@ -22,7 +22,8 @@ Add a compact public test only when it protects a supported interface, safety pr
 
 ## Rules
 
-- Keep skill descriptions short and user-facing.
+- Keep skill descriptions short and user-facing: name the tasks a skill does and the analysis subcommands it owns.
+- Describe every analysis subcommand in `plugin/analysis/src/cli/guide.mjs` and run `npm run build:catalog`; `npm run check` fails while `plugin/analysis/data/catalog.json` is stale.
 - Keep source comments focused on the current invariant, not defect or migration history.
 - Keep analysis rules fixed and name every structural invariant that contains a numeric limit.
 - Preserve explicit refusal paths and verify every release member against its reviewed source.

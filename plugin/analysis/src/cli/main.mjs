@@ -3,13 +3,15 @@
 import { AnalysisError } from '../io/errors.mjs';
 import { UsageError } from './args.mjs';
 import { GROUPS, lookup, namesIn } from './registry.mjs';
+import { GUIDE } from './guide.mjs';
 import { runSubcommand } from './run.mjs';
 
 export const EXIT = Object.freeze({ ok: 0, refused: 1, usage: 2 });
 
 const usageBody = () => ({
-    invocation: 'foldseek-analyze <group> <subcommand> --shared-root <dir> --artifact-root <dir> --out <dir>',
+    invocation: 'foldseek-analyze <group> <subcommand> --artifact-root <dir> [--shared-root <dir>] [--out <dir>]',
     groups: Object.fromEntries(GROUPS.map(group => [group, namesIn(group)])),
+    subcommands: Object.fromEntries(Object.entries(GUIDE).map(([name, guide]) => [name, guide.summary])),
 });
 
 export async function main(argv, { stdout, stderr }) {
@@ -30,9 +32,10 @@ export async function main(argv, { stdout, stderr }) {
     }
 
     try {
-        const { result, files } = await runSubcommand(spec, rest);
+        const { result, files, out } = await runSubcommand(spec, rest);
         stdout(JSON.stringify({
             analysis: result.analysis,
+            out,
             files,
             warnings: result.warnings.map(w => [w.code, w.level]),
         }));

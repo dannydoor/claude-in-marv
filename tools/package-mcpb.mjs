@@ -13,7 +13,8 @@ const provenance = JSON.parse(await fs.readFile(path.join(root, 'plugin', 'mcp-v
 const out = path.resolve(process.argv[2] ?? path.join(root, 'dist', `marv-api-v${provenance.version}.mcpb`));
 const runtimeFiles = Object.keys(provenance.files ?? {}).sort();
 const extensionFiles = ['README.md', 'manifest.json'];
-const expected = [...runtimeFiles, ...extensionFiles].sort();
+const catalog = { source: path.join(root, 'plugin', 'analysis', 'data', 'catalog.json'), name: 'analysis-catalog.json' };
+const expected = [...runtimeFiles, ...extensionFiles, catalog.name].sort();
 
 execFileSync(process.execPath, [path.join(root, 'tools', 'check-mcpb.mjs')], { stdio: 'inherit' });
 
@@ -29,6 +30,7 @@ try {
     for (const relative of extensionFiles) {
         await fs.copyFile(path.join(root, 'mcpb', relative), path.join(stage, relative));
     }
+    await fs.copyFile(catalog.source, path.join(stage, catalog.name));
 
     await fs.mkdir(path.dirname(out), { recursive: true });
     execFileSync('npx', ['--yes', '@anthropic-ai/mcpb@2.1.2', 'pack', stage, out], { cwd: root, stdio: 'inherit' });

@@ -11,7 +11,7 @@ import {
     UNIVERSAL_FLAGS,
 } from './args.mjs';
 // Route all filesystem access through the guarded destination module.
-import { resolveOutput, publish, artifactLocation } from './destination.mjs';
+import { resolveOutput, publish, artifactLocation, freshOutput, sharedRootOf } from './destination.mjs';
 import { probeSharedDirectory, confineToSharedDirectory } from '../io/shared-dir.mjs';
 
 export const acceptedFlags = spec => [...new Set([...UNIVERSAL_FLAGS, ...(spec.options ?? [])])].sort();
@@ -99,7 +99,13 @@ export async function runSubcommand(spec, argv) {
     const sample = optionalInteger(given, 'sample');
     const top = optionalInteger(given, 'top');
     const queryIdx = optionalInteger(given, 'query-idx');
-    const declaredSharedRoot = required(given, 'shared-root');
+    const declaredArtifactRoot = required(given, 'artifact-root');
+    const declaredSharedRoot = given.get('shared-root') ?? sharedRootOf(declaredArtifactRoot);
+    if (!declaredSharedRoot) {
+        refuse('a required flag is missing', {
+            flag: '--shared-root', reason: 'the artifact root does not sit in <shared-root>/exports/',
+        });
+    }
     const shared = probeSharedDirectory(declaredSharedRoot);
     if (!shared.granted) {
         refuse('the shared directory is not accessible to this session', {
@@ -107,7 +113,6 @@ export async function runSubcommand(spec, argv) {
         });
     }
 
-    const declaredArtifactRoot = required(given, 'artifact-root');
     const declaredRoots = [declaredArtifactRoot];
     if (spec.against === true) {
         declaredRoots.push(required(given, 'against'), ...repeatedValues(given, 'via'));
@@ -124,7 +129,7 @@ export async function runSubcommand(spec, argv) {
         checkedRoots.set(declared, checked.resolved);
     }
     const artifactRoot = checkedRoots.get(declaredArtifactRoot);
-    const out = required(given, 'out');
+    const out = given.get('out') ?? freshOutput(spec.name);
     // Both inputs of a two-artifact run are checked for containment, not only the first.
     const target = resolveOutput(out, spec.against === true
         ? declaredRoots.map(root => checkedRoots.get(root))
@@ -220,5 +225,5 @@ export async function runSubcommand(spec, argv) {
     });
 
     publish(target, staging => writeRun(staging, { run, result, tables, warnings }));
-    return { result, files: ['result.json', 'run.json', ...files.map(f => f.path)] };
+    return { result, out: target, files: ['result.json', 'run.json', ...files.map(f => f.path)] };
 }

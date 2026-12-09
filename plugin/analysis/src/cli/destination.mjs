@@ -1,6 +1,8 @@
 // All filesystem access made by the CLI harness is centralised here.
 
+import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { refuse } from './args.mjs';
 import { AnalysisError } from '../io/errors.mjs';
@@ -77,6 +79,17 @@ const contains = (outer, inner) => {
 // Return the canonical artifact root used by containment checks.
 export const artifactLocation = artifactRoot =>
     located('the artifact location cannot be resolved', { artifactRoot: String(artifactRoot) }, artifactRoot);
+
+// A Marv export sits at <shared-root>/exports/<artifactId>.
+export function sharedRootOf(artifactRoot) {
+    const parent = path.dirname(located('the artifact location cannot be resolved',
+        { artifactRoot: String(artifactRoot) }, artifactRoot));
+    return path.basename(parent) === 'exports' ? path.dirname(parent) : null;
+}
+
+// An unused temporary path for a run given no --out; publishing creates it.
+export const freshOutput = name =>
+    path.join(os.tmpdir(), `foldseek-analyze-${name.replace('/', '-')}-${randomUUID().slice(0, 8)}`);
 
 // `artifactRoots` is one root or every root the run reads.
 export function resolveOutput(out, artifactRoots) {

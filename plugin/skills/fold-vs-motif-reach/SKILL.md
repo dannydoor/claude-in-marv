@@ -1,6 +1,6 @@
 ---
 name: fold-vs-motif-reach
-description: Use when comparing completed Foldseek and FoldDisco results for shared structural targets.
+description: Use for comparing a Foldseek result with a FoldDisco result from the same query: targets both find, and fold-only or motif-only targets (workflow/reach).
 ---
 
 # fold-vs-motif-reach

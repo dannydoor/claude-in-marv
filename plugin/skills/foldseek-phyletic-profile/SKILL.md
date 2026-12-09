@@ -1,6 +1,6 @@
 ---
 name: foldseek-phyletic-profile
-description: Use when summarizing clade breadth and per-clade sequence identity from completed Foldseek hits.
+description: Use for finding which organisms and clades a Foldseek or Multimer result reaches after export_result: per-clade counts, evenness and identity ranges, or every hit under one NCBI taxon id (hit/phyletic).
 ---
 
 # foldseek-phyletic-profile

@@ -21,6 +21,7 @@ assert.deepEqual(manifest.server.mcp_config?.env, {
     MARV_BASE_URL: '${user_config.base_url}',
     MARV_STATE_DIR: '${user_config.state_dir}',
     MARV_SHARED_DIR: '${user_config.shared_dir}',
+    MARV_ANALYSIS_CATALOG: '${__dirname}/analysis-catalog.json',
 });
 assert.equal(manifest.user_config?.base_url?.default, 'https://search.foldseek.com');
 assert.equal(manifest.user_config?.state_dir?.default, '');

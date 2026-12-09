@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { GUIDE } from '../../plugin/analysis/src/cli/guide.mjs';
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..', '..');
 const SKILLS = path.join(ROOT, 'plugin', 'skills');
@@ -29,7 +31,7 @@ test('installed skills have valid identity, concise triggers and live reference 
         assert.equal(names.has(name), false, `${directory}: duplicate skill name`);
         names.add(name);
         assert.match(description ?? '', /^Use (?:when|for)\b/, `${directory}: description needs a use condition`);
-        assert.ok((description ?? '').split(/\s+/).length <= 24, `${directory}: description is too long`);
+        assert.ok((description ?? '').split(/\s+/).length <= 32, `${directory}: description is too long`);
 
         const links = [...skill.body.matchAll(/\[[^\]]+\]\(\.\.\/references\/([a-z-]+\.md)#([a-z-]+)\)/g)];
         assert.ok(links.length > 0, `${directory}: no shared-reference link`);
@@ -52,6 +54,14 @@ test('output contracts use reader-facing language', () => {
         assert.doesNotMatch(output,
             /\b(?:artifact id|analysis version|structured code|server code|carrier intersection|match classes|qualifiers|provenance|lineage)\b/i,
             `${directory}: output contract exposes an implementation term`);
+    }
+});
+
+test('each analysis skill names the subcommands it owns in its description', () => {
+    for (const [name, { skill }] of Object.entries(GUIDE)) {
+        const { frontmatter } = readSkill(skill);
+        const description = /^description:\s*(.+)$/m.exec(frontmatter)?.[1] ?? '';
+        assert.ok(description.includes(name), `${skill}: description does not name ${name}`);
     }
 });
 

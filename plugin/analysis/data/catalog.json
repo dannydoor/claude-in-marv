@@ -1,0 +1,261 @@
+{
+  "schema": "marv-api/analysis-catalog@1",
+  "plugin": "claude-in-marv",
+  "cli": "analysis/bin/foldseek-analyze.mjs",
+  "invocation": "node {cli} {group} {subcommand} --artifact-root {artifact}",
+  "subcommands": [
+    {
+      "name": "hit/table",
+      "summary": "top hits per database, with their descriptions",
+      "skill": "foldseek-hit-analysis",
+      "tools": [
+        "foldseek",
+        "multimer"
+      ],
+      "roles": [
+        "rows"
+      ],
+      "needs": []
+    },
+    {
+      "name": "hit/survey",
+      "summary": "how the hits spread across databases",
+      "skill": "foldseek-hit-analysis",
+      "tools": [
+        "foldseek",
+        "multimer"
+      ],
+      "roles": [
+        "rows"
+      ],
+      "needs": []
+    },
+    {
+      "name": "hit/coverage",
+      "summary": "which query residues the hits cover",
+      "skill": "foldseek-hit-analysis",
+      "tools": [
+        "foldseek",
+        "multimer"
+      ],
+      "roles": [
+        "rows"
+      ],
+      "needs": []
+    },
+    {
+      "name": "hit/member-selection",
+      "summary": "candidate members for a FoldMason alignment",
+      "skill": "foldseek-hit-analysis",
+      "tools": [
+        "foldseek",
+        "multimer"
+      ],
+      "roles": [
+        "rows"
+      ],
+      "needs": []
+    },
+    {
+      "name": "hit/phyletic",
+      "summary": "clades the hits reach, or every hit under one NCBI taxon (--taxon)",
+      "skill": "foldseek-phyletic-profile",
+      "tools": [
+        "foldseek",
+        "multimer"
+      ],
+      "roles": [
+        "rows",
+        "taxonomy"
+      ],
+      "needs": []
+    },
+    {
+      "name": "msa/qc",
+      "summary": "alignment-wide occupancy, conservation and identity",
+      "skill": "foldmason-qc",
+      "tools": [
+        "foldmason"
+      ],
+      "roles": [
+        "msa-columns",
+        "msa-entries"
+      ],
+      "needs": []
+    },
+    {
+      "name": "msa/member-audit",
+      "summary": "per-member gaps, outliers and near-duplicates",
+      "skill": "foldmason-qc",
+      "tools": [
+        "foldmason"
+      ],
+      "roles": [
+        "msa-columns",
+        "msa-entries"
+      ],
+      "needs": []
+    },
+    {
+      "name": "msa/blocks",
+      "summary": "column blocks carried by the same members",
+      "skill": "foldmason-qc",
+      "tools": [
+        "foldmason"
+      ],
+      "roles": [
+        "msa-columns",
+        "msa-entries"
+      ],
+      "needs": []
+    },
+    {
+      "name": "msa/column-ranking",
+      "summary": "columns ranked by conservation",
+      "skill": "foldmason-conserved-site",
+      "tools": [
+        "foldmason"
+      ],
+      "roles": [
+        "msa-columns",
+        "msa-entries"
+      ],
+      "needs": []
+    },
+    {
+      "name": "msa/column-composition",
+      "summary": "residue make-up of chosen columns, read in one entry",
+      "skill": "foldmason-conserved-site",
+      "tools": [
+        "foldmason"
+      ],
+      "roles": [
+        "msa-columns",
+        "msa-entries",
+        "msa-fasta-aa"
+      ],
+      "needs": [
+        "--columns",
+        "--entry"
+      ]
+    },
+    {
+      "name": "msa/column-residues",
+      "summary": "each member's residue at chosen columns",
+      "skill": "foldmason-conserved-site",
+      "tools": [
+        "foldmason"
+      ],
+      "roles": [
+        "msa-entries",
+        "msa-fasta-aa",
+        "msa-residue-map"
+      ],
+      "needs": [
+        "--columns"
+      ]
+    },
+    {
+      "name": "msa/compactness",
+      "summary": "how close chosen columns sit in a reference structure",
+      "skill": "foldmason-conserved-site",
+      "tools": [
+        "foldmason"
+      ],
+      "roles": [
+        "msa-coordinates",
+        "msa-residue-map",
+        "msa-entries"
+      ],
+      "needs": [
+        "--columns",
+        "--reference"
+      ]
+    },
+    {
+      "name": "msa/author-numbering",
+      "summary": "chosen columns in a PDB file's author residue numbers",
+      "skill": "foldmason-conserved-site",
+      "tools": [
+        "foldmason"
+      ],
+      "roles": [
+        "msa-residue-map",
+        "msa-entries",
+        "msa-fasta-aa"
+      ],
+      "needs": [
+        "--columns",
+        "--entry",
+        "--structure"
+      ]
+    },
+    {
+      "name": "folddisco/result-metrics",
+      "summary": "match counts, IDF and RMSD per database",
+      "skill": "folddisco-analysis",
+      "tools": [
+        "folddisco"
+      ],
+      "roles": [
+        "rows",
+        "motif-patterns"
+      ],
+      "needs": []
+    },
+    {
+      "name": "folddisco/shortlist",
+      "summary": "matches worth inspecting, per database",
+      "skill": "folddisco-analysis",
+      "tools": [
+        "folddisco"
+      ],
+      "roles": [
+        "rows",
+        "motif-patterns"
+      ],
+      "needs": []
+    },
+    {
+      "name": "folddisco/residue-retention",
+      "summary": "which motif residues the matches keep",
+      "skill": "folddisco-analysis",
+      "tools": [
+        "folddisco"
+      ],
+      "roles": [
+        "motif-patterns",
+        "rows"
+      ],
+      "needs": []
+    },
+    {
+      "name": "folddisco/residue-distances",
+      "summary": "matches whose residue distances disagree with the query",
+      "skill": "folddisco-analysis",
+      "tools": [
+        "folddisco"
+      ],
+      "roles": [
+        "query-residue-coordinates",
+        "residue-geometry"
+      ],
+      "needs": []
+    },
+    {
+      "name": "workflow/reach",
+      "summary": "targets this search shares with a FoldDisco result (--against)",
+      "skill": "fold-vs-motif-reach",
+      "tools": [
+        "foldseek",
+        "multimer"
+      ],
+      "roles": [
+        "rows"
+      ],
+      "needs": [
+        "--against"
+      ]
+    }
+  ]
+}

@@ -21,6 +21,8 @@ function stagedLauncher(layout = 'scripts') {
         "process.stdout.write(JSON.stringify({",
         "  baseUrl: process.env.MARV_BASE_URL,",
         "  sharedDir: process.env.MARV_SHARED_DIR,",
+        "  ...(process.env.MARV_ANALYSIS_CATALOG ? { catalog: process.env.MARV_ANALYSIS_CATALOG } : {}),",
+        "  ...(process.env.MARV_ANALYSIS_CLI ? { cli: process.env.MARV_ANALYSIS_CLI } : {}),",
         "}));",
         '',
     ].join('\n'));
@@ -61,4 +63,18 @@ test('the launcher preserves configured values with the legacy runtime layout', 
         baseUrl: 'https://foldseek.example.test',
         sharedDir,
     });
+});
+
+test('the launcher points the server at the plugin\'s analysis catalog and CLI', () => {
+    const { root, launcher } = stagedLauncher();
+    const catalog = path.join(root, 'analysis', 'data', 'catalog.json');
+    const cli = path.join(root, 'analysis', 'bin', 'foldseek-analyze.mjs');
+    for (const file of [catalog, cli]) {
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, '');
+    }
+    const { MARV_ANALYSIS_CATALOG, MARV_ANALYSIS_CLI, ...env } = process.env;
+    const actual = run(launcher, { ...env, MARV_BASE_URL: 'https://foldseek.example.test', MARV_SHARED_DIR: root });
+    assert.equal(actual.catalog, catalog);
+    assert.equal(actual.cli, cli);
 });

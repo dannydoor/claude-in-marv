@@ -1,6 +1,6 @@
 ---
 name: foldmason-motif-forwarding
-description: Use when saving chosen FoldMason columns as a verified motif and forwarding it to FoldDisco.
+description: Use for turning chosen FoldMason columns into a FoldDisco motif search: save and verify the column selection with select_msa_columns, then forward it with send_to.
 ---
 
 # foldmason-motif-forwarding

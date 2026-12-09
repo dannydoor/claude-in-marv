@@ -1,6 +1,6 @@
 ---
 name: folddisco-analysis
-description: Use when reviewing completed FoldDisco results for motif coverage, residue retention, RMSD, and candidates.
+description: Use for reading a FoldDisco motif search after export_result: per-database match metrics (folddisco/result-metrics), retained motif residues (folddisco/residue-retention), matches to inspect (folddisco/shortlist) and inconsistent residue distances (folddisco/residue-distances).
 ---
 
 # folddisco-analysis

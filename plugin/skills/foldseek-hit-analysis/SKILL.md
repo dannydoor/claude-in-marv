@@ -1,6 +1,6 @@
 ---
 name: foldseek-hit-analysis
-description: Use when reviewing completed Foldseek or Multimer hits and choosing candidates for a FoldMason alignment.
+description: Use for ranking, filtering and comparing Foldseek or Multimer hits after export_result: top hits per database (hit/table), database spread (hit/survey), query-residue coverage (hit/coverage), and picking FoldMason members (hit/member-selection).
 ---
 
 # foldseek-hit-analysis

@@ -6,9 +6,9 @@
 
 1. Call `get_shared_dir`; its `localPath` proves server access, not session access.
 2. On the same filesystem, run `node ../../analysis/bin/foldseek-check-access.mjs --shared-root <localPath>` and ask the user to grant access if it exits `2`.
-3. Call `export_result`.
+3. Call `export_result`; its `analysis`, when present, lists the subcommands that fit this artifact and a command to start from.
 4. On the same filesystem, join `localPath` with `descriptor.pathFromMount`; in cloud Cowork use [cowork staging](#cowork-staging).
-5. Pass the accessible root as `--shared-root` and its artifact directory as `--artifact-root`.
+5. Pass the artifact directory as `--artifact-root`; add `--shared-root` only when it does not sit in `<shared-root>/exports/`.
 
 The CLI verifies containment, `READY`, artifact identity, required roles, and declared byte sizes.
 

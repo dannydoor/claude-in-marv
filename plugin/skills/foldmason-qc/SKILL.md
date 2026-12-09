@@ -1,6 +1,6 @@
 ---
 name: foldmason-qc
-description: Use when assessing alignment-wide and per-member quality in a completed FoldMason result.
+description: Use for checking a FoldMason alignment after export_result before relying on it: outlier, gap-rich or near-duplicate members, pairwise identity, occupancy and conserved blocks (msa/qc, msa/member-audit, msa/blocks).
 ---
 
 # foldmason-qc

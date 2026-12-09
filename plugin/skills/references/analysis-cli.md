@@ -8,11 +8,13 @@ Run the bundled script from a skill or this reference directory; it is not on `P
 In cloud Cowork the script is already in the cloud shell and `CLAUDE_PLUGIN_ROOT` is unset.
 
 ```sh
-node ../../analysis/bin/foldseek-analyze.mjs <group> <subcommand> \
-  --shared-root <accessible-root> --artifact-root <artifact-root> --out <new-or-empty-directory>
+node ../../analysis/bin/foldseek-analyze.mjs <group> <subcommand> --artifact-root <accessible-root>/exports/<artifactId>
 ```
 
-The artifact directory is named by `manifest.artifactId`, `--out` must not be inside it, and [artifact preflight](artifact-contract.md#preflight) applies.
+The artifact directory is named by `manifest.artifactId`, and [artifact preflight](artifact-contract.md#preflight) applies.
+`--shared-root` defaults to the directory holding `exports/` and is required only for an artifact elsewhere.
+`--out` defaults to a new temporary directory, reported as `out` on stdout; a given `--out` must be new or empty and must not be inside the artifact.
+Run the command without a subcommand to list every subcommand with what it is for.
 Exit `0` writes `result.json`, `run.json`, and named tables; exit `1` is an artifact or analysis refusal; exit `2` is a correctable invocation or policy refusal.
 Neither refusal writes a bundle, and warnings do not change the exit status.
 
@@ -22,7 +24,8 @@ Undeclared flags are refused rather than ignored.
 
 | Flag | Accepted by | Meaning |
 |---|---|---|
-| `--shared-root` `--artifact-root` `--out` | all | access boundary, input artifact, output directory |
+| `--artifact-root` | all | input artifact |
+| `--shared-root` `--out` | all | access boundary and output directory; see [entry point](#entry-point) for their defaults |
 | `--query-idx <n>` `--sample <n>` | all | confirm query index; cap warning samples |
 | `--db <index-or-id>` | `hit/*` | choose a database from an artifact without an alignment roster |
 | `--taxon <NCBI-tax-id>` | `hit/phyletic` | emit hits assigned to that taxon or a descendant through the exported taxonomy tree |

@@ -1,6 +1,6 @@
 ---
 name: foldmason-conserved-site
-description: Use when ranking FoldMason columns by conservation and mapping chosen residues to structure geometry.
+description: Use for finding conserved positions in a FoldMason alignment and what sits there: ranked columns (msa/column-ranking), their residues (msa/column-composition, msa/column-residues), 3D spread (msa/compactness) and PDB author numbers (msa/author-numbering).
 ---
 
 # foldmason-conserved-site
@@ -27,6 +27,7 @@ On cloud Cowork, stage the exported descriptor files with `device_stage_files` (
 4. Run `msa/compactness` for chosen columns only when coordinates and a residue map exist, and use it as supporting geometry rather than a selection gate ([compactness interpretation](../references/interpretation.md#compactness-interpretation)).
 5. Query the generated TSVs with `awk` before naming a candidate; filter the complete `columns.tsv` when a capped ranking table may omit rows ([table row coverage](../references/interpretation.md#table-row-coverage), [TSV query patterns](../references/interpretation.md#tsv-query-patterns)).
 6. Join results by `column`, keeping it as the 0-based machine value and using `oneBased` for display only; `pairwise.tsv` names each residue by its exported label and carries `aColumn`/`bColumn` for that join.
+7. To report chosen columns in a PDB file's own residue numbering, run `msa/author-numbering` with that structure and query `numbering.tsv` for rows where `agrees` is not `true`; a sequence mismatch is an error, not a weak result ([residue-map labels](../references/artifact-contract.md#file-formats)).
 
 Property vectors, modal fraction, occupancy and geometry inform interpretation; they do not alter the score order or establish a functional site.
 Conservation may reflect structural maintenance, biological function, or both, and these measurements do not separate those causes automatically.
@@ -48,7 +49,7 @@ None; this skill creates no selection and forwards nothing.
 
 ## Subcommands
 
-`msa/column-ranking`, `msa/column-composition`, `msa/column-residues`, and `msa/compactness` are run through the shared [entry point](../references/analysis-cli.md#entry-point).
+`msa/column-ranking`, `msa/column-composition`, `msa/column-residues`, `msa/compactness`, and `msa/author-numbering` are run through the shared [entry point](../references/analysis-cli.md#entry-point).
 
 ## Claim limits
 
