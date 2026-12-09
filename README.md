@@ -39,7 +39,7 @@ Add the public marketplace, install the plugin, and reload the active session:
 2. Install **claude-in-marv** from **steinegger-lab**, then start a fresh Cowork session and keep Desktop open: it runs the plugin's MCP server on your computer.
 3. When asked, allow Desktop to use `~/marv-shared` or the folder set in [the settings](#settings).
 
-You can alternatively [download the `.plugin` file](https://github.com/dannydoor/claude-in-marv/releases/download/v2.2.0/claude-in-marv-v2.2.0.plugin) from this plugin's release and upload it from the Plugins page.
+You can alternatively [download the `.plugin` file](https://github.com/dannydoor/claude-in-marv/releases/download/v2.3.0/claude-in-marv-v2.3.0.plugin) from this plugin's release and upload it from the Plugins page.
 
 ### Local checkout
 
