@@ -66,7 +66,9 @@ test('a verified local build produces one complete plugin MCP update', () => {
     assert.equal(result.status, 0, result.stderr);
 
     const manifest = JSON.parse(fs.readFileSync(path.join(plugin, '.claude-plugin', 'plugin.json'), 'utf8'));
-    assert.deepEqual(Object.keys(manifest.userConfig), ['base_url', 'shared_dir']);
+    assert.equal(manifest.userConfig, undefined);
+    const config = JSON.parse(fs.readFileSync(path.join(plugin, '.mcp.json'), 'utf8'));
+    assert.equal(config.mcpServers['Marv API'].env, undefined);
     const provenance = JSON.parse(fs.readFileSync(path.join(plugin, 'mcp-version.json'), 'utf8'));
     assert.equal(provenance.source.kind, 'local-build');
     assert.equal(provenance.upstream.tag, null);

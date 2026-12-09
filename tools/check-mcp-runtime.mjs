@@ -20,8 +20,7 @@ const runtimeRoot = path.join(plugin, 'vendor', 'marv-api');
 const manifestPath = path.join(plugin, '.claude-plugin', 'plugin.json');
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
 const required = process.argv.includes('--required');
-const present = [configPath, provenancePath, launcherPath, runtimeRoot]
-    .map(fs.existsSync).concat(manifest.userConfig !== undefined);
+const present = [configPath, provenancePath, launcherPath, runtimeRoot].map(fs.existsSync);
 const commonRuntimeFiles = ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'dist/server.mjs', 'package.json'];
 const runtimeLayouts = ['scripts/marv-mcp.js', 'bin/marv-mcp.js']
     .map(entry => [...commonRuntimeFiles, entry].sort());
@@ -38,7 +37,7 @@ if (present.every((value) => !value)) {
 }
 
 assert.ok(present.every(Boolean),
-    'bundle .mcp.json, launcher, mcp-version.json, plugin userConfig and vendor/marv-api atomically');
+    'bundle .mcp.json, launcher, mcp-version.json and vendor/marv-api atomically');
 
 const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
 const server = config.mcpServers?.['Marv API'];
@@ -49,23 +48,9 @@ assert.deepEqual(
     ['${CLAUDE_PLUGIN_ROOT}/scripts/start-marv-api.mjs'],
     'bundled server must run through the plugin launcher',
 );
-assert.deepEqual(server.env, {
-    MARV_BASE_URL: '${user_config.base_url}',
-    MARV_STATE_DIR: '${CLAUDE_PLUGIN_DATA}/state',
-    MARV_SHARED_DIR: '${user_config.shared_dir}',
-}, 'bundled server environment must use plugin configuration and persistent plugin data');
-assert.deepEqual(manifest.userConfig, {
-    base_url: {
-        type: 'string', title: 'Server URL',
-        description: 'Foldseek Search Server deployment used for searches.',
-        required: false, default: 'https://search.foldseek.com',
-    },
-    shared_dir: {
-        type: 'directory', title: 'Shared folder override',
-        description: 'Optional folder used for exports and uploaded inputs. If empty, a marv-shared folder under the current user\'s home is used. Grant the active Claude session access before exporting.',
-        required: false, default: '',
-    },
-}, 'plugin userConfig must expose the two supported MCP settings');
+assert.equal(server.env, undefined,
+    'bundled server takes its settings from the launcher, since Cowork drops a server with ${user_config.*}');
+assert.equal(manifest.userConfig, undefined, 'plugin settings live in ~/.marv/config.json, not userConfig');
 
 const provenance = JSON.parse(fs.readFileSync(provenancePath, 'utf8'));
 assert.equal(provenance.name, 'marv-mcp', 'unexpected bundled server name');

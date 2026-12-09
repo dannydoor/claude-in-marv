@@ -20,15 +20,8 @@ export function syncMcpMetadata({ repositoryRoot, repository }) {
 
     const readmePath = path.join(repositoryRoot, 'README.md');
     let readme = fs.readFileSync(readmePath, 'utf8');
-    const download = /\[Download `marv-api-v[^`]+\.mcpb`\]\(https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/releases\/download\/v[^/]+\/marv-api-v[^)]+\.mcpb\)/;
-    const compatibility = /^Plugin \S+ requires MCPB \S+\.$/m;
     const pluginDownload = /\[download the `\.plugin` file\]\(https:\/\/github\.com\/[^/\s]+\/[^/\s]+\/releases\/download\/v[^/]+\/[^)\s]+\.plugin\)/;
-    assert.match(readme, download, 'README MCPB download link was not found');
-    assert.match(readme, compatibility, 'README plugin/MCPB compatibility sentence was not found');
     assert.match(readme, pluginDownload, 'README plugin download link was not found');
-    readme = readme.replace(download,
-        `[Download \`marv-api-v${runtime.version}.mcpb\`](https://github.com/${repository}/releases/download/v${plugin.version}/marv-api-v${runtime.version}.mcpb)`);
-    readme = readme.replace(compatibility, `Plugin ${plugin.version} requires MCPB ${runtime.version}.`);
     readme = readme.replace(pluginDownload,
         `[download the \`.plugin\` file](https://github.com/${repository}/releases/download/v${plugin.version}/${plugin.name}-v${plugin.version}.plugin)`);
     fs.writeFileSync(readmePath, readme);
@@ -39,5 +32,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === script) {
     const repositoryArg = process.argv.indexOf('--repository');
     const repository = repositoryArg >= 0 ? process.argv[repositoryArg + 1] : process.env.GITHUB_REPOSITORY;
     const result = syncMcpMetadata({ repositoryRoot: root, repository });
-    console.log(`MCPB and README now name runtime ${result.runtimeVersion} and plugin ${result.pluginVersion}`);
+    console.log(`MCPB names runtime ${result.runtimeVersion}; README names plugin ${result.pluginVersion}`);
 }

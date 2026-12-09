@@ -4,10 +4,12 @@
 
 ### Added
 
-- `analysis/data/catalog.json` lists every analysis subcommand with what it is for, its skill, the result tools and roles it reads, and the flags it needs. The plugin's launcher passes it to the Marv API server as `MARV_ANALYSIS_CATALOG`, with the CLI path as `MARV_ANALYSIS_CLI`, and the Desktop extension ships it as `analysis-catalog.json`; a server that reads it suggests the fitting analyses with each export.
+- `analysis/data/catalog.json` lists every analysis subcommand with what it is for, its skill, the result tools and roles it reads, and the flags it needs. The plugin's launcher passes it to the Marv API server as `MARV_ANALYSIS_CATALOG`, and the Desktop extension ships it as `analysis-catalog.json`; a server that reads it suggests the fitting analyses with each export. Under Claude Code, which runs those commands on the same machine, the launcher also passes the CLI's path as `MARV_ANALYSIS_CLI`.
 
 ### Changed
 
+- Cowork runs the plugin's own MCP server, and the README no longer describes installing the Marv API Desktop extension. Claude Desktop drops a plugin server that references `${user_config.*}`, so `.mcp.json` passes the server no settings and the manifest declares no `userConfig`.
+- The server's settings come from the environment, then `.marv/config.json` in the home folder (`baseUrl`, `sharedDir`), then the defaults, and its state lives in that `.marv` folder under both Claude Code and Cowork; state that Claude Code kept in the plugin data folder before is not read.
 - Skill descriptions name the tasks and analysis subcommands each skill covers; `msa/author-numbering` belongs to `foldmason-conserved-site`.
 - `foldseek-analyze` needs only `--artifact-root` for a Marv export: `--shared-root` defaults to the directory holding `exports/`, and `--out` to a new temporary directory reported as `out`.
 - `foldseek-analyze` without a subcommand lists every subcommand with what it is for.

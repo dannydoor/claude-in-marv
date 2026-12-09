@@ -97,33 +97,13 @@ try {
             'Marv API': {
                 command: 'node',
                 args: ['${CLAUDE_PLUGIN_ROOT}/scripts/start-marv-api.mjs'],
-                env: {
-                    MARV_BASE_URL: '${user_config.base_url}',
-                    MARV_STATE_DIR: '${CLAUDE_PLUGIN_DATA}/state',
-                    MARV_SHARED_DIR: '${user_config.shared_dir}',
-                },
             },
         },
     };
-    const userConfig = {
-        base_url: {
-            type: 'string',
-            title: 'Server URL',
-            description: 'Foldseek Search Server deployment used for searches.',
-            required: false,
-            default: 'https://search.foldseek.com',
-        },
-        shared_dir: {
-            type: 'directory',
-            title: 'Shared folder override',
-            description: 'Optional folder used for exports and uploaded inputs. If empty, a marv-shared folder under the current user\'s home is used. Grant the active Claude session access before exporting.',
-            required: false,
-            default: '',
-        },
-    };
+    // The launcher reads the settings; Cowork drops a server that references ${user_config.*}.
     const sourceManifest = path.join(plugin, '.claude-plugin', 'plugin.json');
     const manifest = JSON.parse(fs.readFileSync(sourceManifest, 'utf8'));
-    manifest.userConfig = userConfig;
+    delete manifest.userConfig;
 
     const files = Object.fromEntries(runtimeFiles.map(relative => [relative, digest(path.join(runtime, relative))]));
     const provenance = {

@@ -3,7 +3,7 @@
 Run Steinegger lab's field-leading protein structure analysis tools from Claude, then analyse exported results locally.
 
 The plugin contains 9 skills and a local analysis CLI.
-Claude Code can start the bundled MCP runtime; Cowork uses a separately installed Desktop extension.
+Claude Code and Cowork both start the MCP server bundled in the plugin; for Cowork, Claude Desktop runs it on your computer.
 
 <p align="center">
     <img src=".github/assets/logo.png" alt="ProjectName" width="640">
@@ -11,9 +11,9 @@ Claude Code can start the bundled MCP runtime; Cowork uses a separately installe
 
 ## Requirements
 
-- Claude Code, or Claude Cowork with Claude Desktop open and the matching MCPB installed.
+- Claude Code, or Claude Cowork with Claude Desktop open.
 - Access to the public Foldseek Search Server deployment, or another compatible deployment URL.
-- The default `~/marv-shared` folder, or another folder selected during MCPB installation.
+- The default `~/marv-shared` folder, or another folder set in [the settings](#settings).
 - Node.js 18 or newer for local analysis.
 
 Before analysis, the plugin asks the MCP server for its verified shared-directory path and checks the current session's access separately.
@@ -35,18 +35,11 @@ Add the public marketplace, install the plugin, and reload the active session:
 
 ### Claude Cowork in the Desktop app
 
-Cowork needs two installations because its cloud session does not execute the MCP runtime bundled in the plugin:
+1. Open **Cowork → Customize → Plugins → + → Add marketplace**, then add `https://github.com/dannydoor/claude-in-marv` from a repository.
+2. Install **claude-in-marv** from **steinegger-lab**, then start a fresh Cowork session and keep Desktop open: it runs the plugin's MCP server on your computer.
+3. When asked, allow Desktop to use `~/marv-shared` or the folder set in [the settings](#settings).
 
-1. [Download `marv-api-v0.3.0.mcpb`](https://github.com/dannydoor/claude-in-marv/releases/download/v2.2.0/marv-api-v0.3.0.mcpb) from this plugin's release.
-2. In Claude Desktop, open **Settings → Extensions → Advanced settings → Install Extension…**, select the MCPB and keep Desktop open.
-3. Open **Cowork → Customize → Plugins → + → Add marketplace**, then add `https://github.com/dannydoor/claude-in-marv` from a repository.
-4. Install **claude-in-marv** from **steinegger-lab**, then start a fresh Cowork session.
-5. When asked, allow Desktop to use `~/marv-shared` or the override chosen during MCPB installation.
-
-Plugin 2.2.0 requires MCPB 0.3.0.
-Both installable files are produced from the same checked-in MCP runtime and published together.
-
-You can alternatively [download the `.plugin` file](https://github.com/dannydoor/claude-in-marv/releases/download/v2.2.0/claude-in-marv-v2.2.0.plugin) from the same release and upload it from the Plugins page.
+You can alternatively [download the `.plugin` file](https://github.com/dannydoor/claude-in-marv/releases/download/v2.2.0/claude-in-marv-v2.2.0.plugin) from this plugin's release and upload it from the Plugins page.
 
 ### Local checkout
 
@@ -62,6 +55,17 @@ After installing or updating the plugin, start a fresh Claude session and ask:
 
 A missing-tool error means the MCP server is not registered for that client.
 If Cowork can query a result but cannot stage its export, verify that Desktop is open and can access the configured folder.
+
+## Settings
+
+The plugin's server reads `~/.marv/config.json` when it exists; the `MARV_BASE_URL` and `MARV_SHARED_DIR` environment variables take precedence over it.
+
+```json
+{ "baseUrl": "https://search.foldseek.com", "sharedDir": "~/marv-shared" }
+```
+
+Both keys are optional and default to the values shown.
+Claude Desktop runs one server for all its sessions, so quit and reopen Desktop after changing the file; Claude Code starts a server per session, so start a new one.
 
 ## Results
 

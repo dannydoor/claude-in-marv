@@ -36,26 +36,10 @@ function stageRuntime() {
         'Marv API': {
             command: 'node',
             args: ['${CLAUDE_PLUGIN_ROOT}/scripts/start-marv-api.mjs'],
-            env: {
-                MARV_BASE_URL: '${user_config.base_url}',
-                MARV_STATE_DIR: '${CLAUDE_PLUGIN_DATA}/state',
-                MARV_SHARED_DIR: '${user_config.shared_dir}',
-            },
         },
     } }));
     fs.writeFileSync(path.join(plugin, '.claude-plugin', 'plugin.json'), JSON.stringify({
-        name: 'claude-in-marv', version: PLUGIN_VERSION, userConfig: {
-            base_url: {
-                type: 'string', title: 'Server URL',
-                description: 'Foldseek Search Server deployment used for searches.',
-                required: false, default: 'https://search.foldseek.com',
-            },
-            shared_dir: {
-                type: 'directory', title: 'Shared folder override',
-                description: 'Optional folder used for exports and uploaded inputs. If empty, a marv-shared folder under the current user\'s home is used. Grant the active Claude session access before exporting.',
-                required: false, default: '',
-            },
-        },
+        name: 'claude-in-marv', version: PLUGIN_VERSION,
     }));
 
     const updateProvenance = () => {

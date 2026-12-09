@@ -68,10 +68,11 @@ The workflow never force-pushes an existing update branch, so add contract, skil
 The plugin runtime is also the executable payload of the Desktop `.mcpb`.
 It contains exactly the entry point, a `server.mjs` with the MCP SDK and all other dependencies bundled, `package.json`, `LICENSE`, and generated third-party notices.
 This keeps SDK examples, types, and an installed `node_modules` tree out of the plugin payload without dropping dependency attribution.
-The repository adds only `mcpb/manifest.json` and `mcpb/README.md` when packaging the separate Desktop artifact.
+The repository adds only `mcpb/manifest.json`, `mcpb/README.md` and the analysis catalog, as `analysis-catalog.json`, when packaging the separate Desktop artifact.
 
-The importer changes `.mcp.json`, `mcp-version.json`, the MCP settings in the plugin manifest and the exact five files under `vendor/marv-api/` as one reviewed change.
-`GITHUB_REPOSITORY=OWNER/REPOSITORY npm run sync:mcp-metadata` then aligns the MCPB manifest version and the repository-specific README download and compatibility text.
+The importer changes `.mcp.json`, `mcp-version.json`, the plugin manifest and the exact five files under `vendor/marv-api/` as one reviewed change.
+`.mcp.json` passes the server no settings: Cowork drops a plugin server that references `${user_config.*}`, so the launcher reads the environment, then `~/.marv/config.json`, then the defaults.
+`GITHUB_REPOSITORY=OWNER/REPOSITORY npm run sync:mcp-metadata` then aligns the MCPB manifest version and the README's `.plugin` download link.
 
 ## Manual plugin release
 

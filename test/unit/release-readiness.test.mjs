@@ -25,8 +25,6 @@ function repository() {
     fs.writeFileSync(path.join(root, 'README.md'), [
         `/plugin marketplace add ${REPOSITORY}`,
         '/plugin install claude-in-marv@steinegger-lab',
-        '[Download `marv-api-v0.0.0.mcpb`](https://github.com/old-owner/old-plugin/releases/download/v0.0.0/marv-api-v0.0.0.mcpb)',
-        'Plugin 0.0.0 requires MCPB 0.0.0.',
         'You can alternatively [download the `.plugin` file](https://github.com/old-owner/old-plugin/releases/download/v0.0.0/claude-in-marv-v0.0.0.plugin) from the same release.',
     ].join('\n'));
     return root;
@@ -44,8 +42,6 @@ test('release metadata follows the manifest, runtime provenance and selected rep
     syncMcpMetadata({ repositoryRoot: root, repository: REPOSITORY });
     assert.deepEqual(check(root), []);
     const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-    assert.match(readme, new RegExp(`github\\.com/${REPOSITORY}/releases/download/v${PLUGIN_VERSION}/`));
-    assert.match(readme, new RegExp(`Plugin ${PLUGIN_VERSION} requires MCPB ${MCP_VERSION}\\.`));
     assert.ok(readme.includes(
         `https://github.com/${REPOSITORY}/releases/download/v${PLUGIN_VERSION}/claude-in-marv-v${PLUGIN_VERSION}.plugin`));
     assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'mcpb', 'manifest.json'))).version, MCP_VERSION);
