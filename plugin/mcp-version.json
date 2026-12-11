@@ -1,23 +1,23 @@
 {
   "name": "marv-mcp",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "source": {
     "kind": "source-build"
   },
   "upstream": {
     "repository": "https://github.com/soedinglab/MMseqs2-App",
-    "tag": "mcp-v0.4.0",
-    "commit": "69ce44743a07c9e65eb53ba9a7cd9f7c6445c3fd"
+    "tag": "mcp-v0.4.1",
+    "commit": "1f3498aaeeba3509daa4b03d9aabe092ec95c28f"
   },
   "artifact": {
-    "name": "marv-api-runtime-v0.4.0.zip",
-    "sha256": "b04035ca20a056b9ec6a77e83156aee930f4a3e6e9505c4c605e08d659d59579"
+    "name": "marv-api-runtime-v0.4.1.zip",
+    "sha256": "df32df0bb2b284f17fc5fa11a06270868cebfe27c92c0e121b955454ede551fa"
   },
   "files": {
     "LICENSE": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
     "THIRD_PARTY_NOTICES.md": "cf1034b9d749e30d8a46a53658e1880d2c0ea1f984cc3c2bf22eac95331e1bf7",
-    "dist/server.mjs": "c29c2419783b1f5a5c124764d78c668f610096aae466ee2c04c7329072ab1b25",
-    "package.json": "8d145109c161a9f6f39fb939d0e9c72bd45f062fdebebe1d658c3c5998e5fa13",
+    "dist/server.mjs": "0544dda367c9b4fe8f1bf20372e02914849059a8037f9b463101c137bb49a71c",
+    "package.json": "d48d4b34df13634017daf42474cb8efd689adea9ced35a55aef7d66f1bc2525a",
     "scripts/marv-mcp.js": "d520693d67d75eef7a72e38e3a1eadd7c9cdd4af9df4ca983a8928f689bc8ccd"
   }
 }
