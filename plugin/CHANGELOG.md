@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.1 — 2026-12-11
+
+### Changed
+
+- Now chains from hits sent from folddisco are extracted only when they are multimeric hits.
+
 ## 2.3.0 — 2026-12-09
 
 ### Added
