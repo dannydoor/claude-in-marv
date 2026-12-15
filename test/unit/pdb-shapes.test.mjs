@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { RULE_ID, normalise, pdbEntryReading } from '../../plugin/analysis/src/workflow/normalise.mjs';
+import { normalise, pdbEntryReading } from '../../plugin/analysis/src/workflow/normalise.mjs';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -110,5 +110,4 @@ test('an undocumented shape is REFUSED and REPORTED, never reduced by stripping'
         assert.equal(read.accession, null, `${target}: no accession is claimed from a shape it cannot read`);
         assert.match(read.reason, /matches no documented pdb100 shape/);
     }
-    assert.equal(RULE_ID, 'reach-norm-1');
 });

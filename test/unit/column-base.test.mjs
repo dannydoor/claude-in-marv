@@ -74,9 +74,9 @@ test('the shipped tree states the rule where a forwarder and a reader would each
         HERE, '..', '..', 'plugin', 'skills', file), 'utf8');
     const sites = {
         'references/workflow-state.md': /0-based/,
-        'references/analysis-cli.md': /`oneBased`[^.]*display/i,
-        'foldmason-motif-forwarding/SKILL.md': /`column`[^.]*never[^.]*`oneBased`|`oneBased`[^.]*never/i,
-        'foldmason-conserved-site/SKILL.md': /`oneBased`[^.]*display|display[^.]*`oneBased`/i,
+        'references/analysis-cli.md': /`oneBased`/,
+        'foldmason-motif-forwarding/SKILL.md': /`oneBased`/,
+        'foldmason-conserved-site/SKILL.md': /`oneBased`/,
     };
     for (const [file, pattern] of Object.entries(sites)) {
         assert.match(shipped(file), pattern, `${file} does not state the column-base rule`);

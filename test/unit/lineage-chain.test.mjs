@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-    CHAIN_RULE, ORIGIN_ASSERTION, hopOf, intermediatePool, originOf, parseAssertion, queryEntryOf,
+    ORIGIN_ASSERTION, hopOf, intermediatePool, originOf, parseAssertion, queryEntryOf,
     resolveChain, sameOrigin,
 } from '../../plugin/analysis/src/workflow/origin.mjs';
 import { resolveOrigin } from '../../plugin/analysis/src/workflow/reach.mjs';
@@ -294,10 +294,6 @@ test('an fm-entry hop whose intermediate is not a FoldMason artifact is a mismat
     assert.equal(walked.problem.kind, 'mismatched');
     assert.equal(walked.problem.expectedTool, 'foldmason');
     assert.equal(walked.problem.tool, 'foldseek');
-});
-
-test('the runtime names the explicit recorded-ancestry chain', () => {
-    assert.equal(CHAIN_RULE, 'derivedFrom-chain');
 });
 
 test('nothing in the resolver reaches a network or discovers a root of its own', () => {

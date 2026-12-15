@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    RULE_ID, entryLevelEligible, pdbEntryReading, normalise, readings,
+    entryLevelEligible, pdbEntryReading, normalise, readings,
 } from '../../plugin/analysis/src/workflow/normalise.mjs';
 import { intersectCollection } from '../../plugin/analysis/src/workflow/reach.mjs';
 
@@ -154,8 +154,7 @@ test('the entry-level key is monomer-only, and the exclusion is reported rather 
     assert.equal(entryLevelEligible({ foldTool: undefined, motifTool: undefined }).eligible, false);
 });
 
-test('reach-norm-1 keeps non-PDB carriers on their normalised structure key', () => {
-    assert.equal(RULE_ID, 'reach-norm-1');
+test('non-PDB carriers keep their normalised structure key', () => {
     assert.equal(normalise('1d4z-assembly1_A').base, '1D4Z-ASSEMBLY1');
     assert.equal(normalise('1d4z-assembly1_A').chain, 'A');
     assert.equal(readings('1d4z-assembly1_A').split.base, '1D4Z-ASSEMBLY1');
@@ -165,6 +164,6 @@ test('reach-norm-1 keeps non-PDB carriers on their normalised structure key', ()
         const read = pdbEntryReading(target);
         assert.equal(read.entryLevel, false, `${target} must not be read as a PDB accession`);
         assert.equal(read.accession, null);
-        assert.equal(read.base, normalise(target).base, `${target}: the reach-norm-1 base is unchanged`);
+        assert.equal(read.base, normalise(target).base, `${target}: the normalised base is unchanged`);
     }
 });

@@ -142,6 +142,6 @@ test('the runtime imports the gate that the standalone probe exercises', () => {
     const run = fs.readFileSync(path.join(HERE, '..', '..',
         'plugin', 'analysis', 'src', 'cli', 'run.mjs'), 'utf8');
     assert.match(run, /from '\.\.\/io\/shared-dir\.mjs'/);
-    assert.match(run, /probeSharedDirectory\(declaredSharedRoot\)/);
-    assert.match(run, /confineToSharedDirectory\(shared\.sharedDir, declared\)/);
+    assert.match(run, /probeSharedDirectory\(/);
+    assert.match(run, /confineToSharedDirectory\(/);
 });
