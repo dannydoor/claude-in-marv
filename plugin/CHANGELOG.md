@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.2 — 2026-12-15
+
+### Fixed
+
+- As the DB name changed, made `reach` script to support the brand new names
+
+### Changed
+
+- Now test scripts structure of sources instead of actual wordings and copied data
+
 ## 2.3.1 — 2026-12-11
 
 ### Changed
