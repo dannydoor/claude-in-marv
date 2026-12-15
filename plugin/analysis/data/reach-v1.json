@@ -1,6 +1,6 @@
 {
   "analysisVersion": 1,
-  "collectionMapVersion": "collections-1",
+  "collectionMapVersion": "collections-2",
   "collectionMap": {
     "pdb100": "pdb",
     "pdb_folddisco": "pdb",
@@ -8,6 +8,11 @@
     "afdb50_folddisco": "afdb-uniprot50",
     "afdb-proteome": "afdb-proteome",
     "afdb-proteome_folddisco": "afdb-proteome",
+    "afdb_proteome": "afdb-proteome",
+    "afdb_proteome_folddisco": "afdb-proteome",
+    "afdb-swissprot": "afdb-swissprot",
+    "afdb_swissprot": "afdb-swissprot",
+    "afdb_swissprot_folddisco": "afdb-swissprot",
     "BFVD": "bfvd",
     "BFVD_folddisco": "bfvd",
     "mgnify_esm30": "esm30",
