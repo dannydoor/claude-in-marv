@@ -14,6 +14,11 @@ The CLI verifies containment, `READY`, artifact identity, required roles, and de
 
 ## cowork-staging
 
+When the export's `analysis.command` runs `<shared-root>/.analysis/bin/foldseek-analyze.mjs`, the plugin keeps a copy of its CLI in the shared folder.
+Run that command, or the same with another listed subcommand, through `device_bash`, with `<shared-root>` replaced by where that shell mounts the shared folder: `mnt/<mountName>` in its home directory, `mountName` coming from `get_shared_dir`.
+The CLI then reads the artifact where it is, so nothing is staged.
+Otherwise stage the artifact as follows.
+
 Build the device artifact path from `<shared.localPath>/<descriptor.pathFromMount>`.
 Call `device_stage_files` with `READY`, `manifest.json`, and the file for every descriptor `files[]` entry; include `access.json` when present and batch if needed.
 Use the returned `stagedPath` values to identify the staged artifact and parent root; never invent a cloud path.

@@ -17,7 +17,7 @@ Read total columns, coordinate availability, top-level completeness, and parsed 
 
 Export `msa-columns`, `msa-entries`, and `msa-fasta-aa`; the amino-acid alignment is required for pairwise identity and amino-acid consensus agreement.
 Without it those observations are unavailable, not passed.
-On cloud Cowork, stage the exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
+On cloud Cowork, run the CLI copy in the shared folder or stage the exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
 
 ## Default workflow
 

@@ -17,7 +17,7 @@ Check status, browser result URL, per-database `parsedRows`, top-level `complete
 ## Export condition and roles
 
 This skill exports only when a downstream skill needs row, column, taxonomy, or coordinate files.
-Call `get_shared_dir` before export, if haven't; after export, a same-filesystem session checks the exact directory while cloud Cowork stages the descriptor files with `device_stage_files` ([preflight](../references/artifact-contract.md#preflight), [cowork-staging](../references/artifact-contract.md#cowork-staging)).
+Call `get_shared_dir` before export, if haven't; after export, a same-filesystem session checks the exact directory while cloud Cowork runs the CLI copy in the shared folder or stages the descriptor files with `device_stage_files` ([preflight](../references/artifact-contract.md#preflight), [cowork-staging](../references/artifact-contract.md#cowork-staging)).
 Hand the descriptor and required roles to the downstream skill rather than reading data files here ([roles-and-cardinality](../references/artifact-contract.md#roles-and-cardinality)).
 
 ## Default workflow

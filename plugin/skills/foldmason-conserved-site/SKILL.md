@@ -17,7 +17,7 @@ Read total columns, coordinate availability, and parsed entry count; obtain the 
 ## Export condition and roles
 
 Ranking requires `msa-columns` and `msa-entries`; geometry additionally requires `msa-coordinates` and `msa-residue-map` ([roles-and-cardinality](../references/artifact-contract.md#roles-and-cardinality)).
-On cloud Cowork, stage the exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
+On cloud Cowork, run the CLI copy in the shared folder or stage the exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
 
 ## Default workflow
 

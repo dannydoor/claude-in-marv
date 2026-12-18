@@ -26,6 +26,7 @@ function stagedLauncher(layout = 'scripts', { analysis = false } = {}) {
         "  ...optional('stateDir', 'MARV_STATE_DIR'),",
         "  ...optional('catalog', 'MARV_ANALYSIS_CATALOG'),",
         "  ...optional('cli', 'MARV_ANALYSIS_CLI'),",
+        "  ...optional('sharedCli', 'MARV_ANALYSIS_SHARED_CLI'),",
         "}));",
         '',
     ].join('\n'));
@@ -116,4 +117,40 @@ test('the server gets the analysis catalog always and the CLI path only under Cl
     const claudeCode = run(launcher, home, { CLAUDECODE: '1' });
     assert.equal(claudeCode.catalog, files.catalog);
     assert.equal(claudeCode.cli, files.cli);
+});
+
+test('the launcher copies the analysis CLI into the shared folder and names the copy', () => {
+    const { launcher, home, files } = stagedLauncher('scripts', { analysis: true });
+    fs.writeFileSync(files.cli, 'export {};\n');
+    const actual = run(launcher, home);
+    assert.equal(actual.sharedCli, '.analysis/bin/foldseek-analyze.mjs');
+    const copy = path.join(actual.sharedDir, '.analysis');
+    assert.equal(fs.readFileSync(path.join(copy, 'bin', 'foldseek-analyze.mjs'), 'utf8'), 'export {};\n');
+    assert.ok(fs.existsSync(path.join(copy, 'data', 'catalog.json')));
+});
+
+test('an unchanged copy is kept, and a changed CLI replaces it whole', () => {
+    const { launcher, home, files } = stagedLauncher('scripts', { analysis: true });
+    const first = run(launcher, home);
+    const copy = path.join(first.sharedDir, '.analysis');
+    fs.writeFileSync(path.join(copy, 'marker'), '');
+
+    run(launcher, home);
+    assert.ok(fs.existsSync(path.join(copy, 'marker')), 'an unchanged CLI is not copied again');
+
+    fs.writeFileSync(files.cli, 'export const changed = true;\n');
+    const changed = run(launcher, home);
+    assert.equal(changed.sharedCli, '.analysis/bin/foldseek-analyze.mjs');
+    assert.equal(fs.existsSync(path.join(copy, 'marker')), false, 'the old copy is replaced whole');
+    assert.match(fs.readFileSync(path.join(copy, 'bin', 'foldseek-analyze.mjs'), 'utf8'), /changed/);
+    assert.deepEqual(fs.readdirSync(first.sharedDir).filter(name => name.startsWith('.analysis.')), []);
+});
+
+test('a shared folder that cannot hold the copy leaves exports to staging', () => {
+    const { root, launcher, home } = stagedLauncher('scripts', { analysis: true });
+    const blocked = path.join(root, 'not-a-folder');
+    fs.writeFileSync(blocked, '');
+    const actual = run(launcher, home, { MARV_SHARED_DIR: blocked });
+    assert.equal(actual.sharedCli, undefined);
+    assert.match(actual.stderr, /could not copy the analysis CLI/);
 });

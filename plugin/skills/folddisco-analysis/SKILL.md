@@ -18,7 +18,7 @@ The summary gives a full-match count only when the all-ones pattern appears in i
 
 Export for per-database, per-stratum, per-residue, row-level, or residue-geometry questions.
 `folddisco/residue-distances` additionally requires `query-residue-coordinates` and `residue-geometry` ([roles-and-cardinality](../references/artifact-contract.md#roles-and-cardinality)).
-On cloud Cowork, stage the exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
+On cloud Cowork, run the CLI copy in the shared folder or stage the exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
 
 ## Default workflow
 

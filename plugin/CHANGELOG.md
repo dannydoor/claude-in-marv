@@ -4,6 +4,7 @@
 
 ### Added
 
+- The launcher copies the analysis CLI into `.analysis` in the shared folder, replacing the copy whole when the CLI changes, and names it in `MARV_ANALYSIS_SHARED_CLI`. With a Marv API runtime that reads it, an export's `analysis.command` runs that copy, so a Cowork session runs the analysis through `device_bash` on the export where it is instead of staging it.
 - `workflow/reach` reports `byCollection`, `allCollections` with its one-sided share in `notComparable`, and `families`, which counts the AFDB databases as one collection so an accession matches across them.
 
 ### Changed

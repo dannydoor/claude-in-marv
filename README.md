@@ -66,6 +66,7 @@ The plugin's server reads `~/.marv/config.json` when it exists; the `MARV_BASE_U
 
 Both keys are optional and default to the values shown.
 Claude Desktop runs one server for all its sessions, so quit and reopen Desktop after changing the file; Claude Code starts a server per session, so start a new one.
+The server keeps a copy of the plugin's analysis scripts in `.analysis` inside the shared folder, so a Cowork session can analyse exports where they are; it is replaced when the plugin updates.
 
 ## Results
 

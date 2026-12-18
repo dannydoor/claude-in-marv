@@ -6,6 +6,7 @@
 
 Run the bundled script from a skill or this reference directory; it is not on `PATH`.
 In cloud Cowork the script is already in the cloud shell and `CLAUDE_PLUGIN_ROOT` is unset.
+When an export's `analysis.command` names `<shared-root>/.analysis/bin/foldseek-analyze.mjs`, the same script also sits in the shared folder ([cowork-staging](artifact-contract.md#cowork-staging)).
 
 ```sh
 node ../../analysis/bin/foldseek-analyze.mjs <group> <subcommand> --artifact-root <accessible-root>/exports/<artifactId>

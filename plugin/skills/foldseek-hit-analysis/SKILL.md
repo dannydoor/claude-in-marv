@@ -17,7 +17,7 @@ Read `queries.count` and `queries.items[]` first, then read the submitted databa
 ## Export condition and roles
 
 Summary-only count and cap questions need no export; individual-hit questions require each available `rows` role ([roles-and-cardinality](../references/artifact-contract.md#roles-and-cardinality)).
-On cloud Cowork, stage the exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
+On cloud Cowork, run the CLI copy in the shared folder or stage the exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
 
 ## Default workflow
 

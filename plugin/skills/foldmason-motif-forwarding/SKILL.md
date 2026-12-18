@@ -19,7 +19,7 @@ The summary has no entry roster, so read the chosen name and numeric index from 
 
 The default selection-and-forwarding path needs no export.
 Export only for column-composition evidence or author numbering, using the roles defined in [roles-and-cardinality](../references/artifact-contract.md#roles-and-cardinality).
-On cloud Cowork, stage those exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
+On cloud Cowork, run the CLI copy in the shared folder or stage those exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
 
 ## Default workflow
 

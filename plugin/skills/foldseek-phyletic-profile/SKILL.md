@@ -17,7 +17,7 @@ Read per-database `taxonomyTree` and `parsedRows`, top-level `completeness`, and
 ## Export condition and roles
 
 Always export `rows`; use `taxonomy` only for databases that declare and provide a tree ([taxonomy-availability](../references/artifact-contract.md#taxonomy-availability), [roles-and-cardinality](../references/artifact-contract.md#roles-and-cardinality)).
-On cloud Cowork, stage the exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
+On cloud Cowork, run the CLI copy in the shared folder or stage the exported descriptor files with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
 
 ## Default workflow
 

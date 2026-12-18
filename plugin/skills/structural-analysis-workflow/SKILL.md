@@ -17,7 +17,7 @@ This skill owns no scientific measurement; it carries each stage's ticket, query
 ## Export condition and roles
 
 Each stage skill owns its own export and role requirements ([roles-and-cardinality](../references/artifact-contract.md#roles-and-cardinality)).
-On cloud Cowork, every exporting stage uses `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
+On cloud Cowork, every exporting stage runs the CLI copy in the shared folder or uses `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
 
 ## Default workflow
 

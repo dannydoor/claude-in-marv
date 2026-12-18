@@ -19,7 +19,7 @@ Read each database roster, per-database row count, and top-level completeness be
 ## Export condition and roles
 
 Always export `rows` from both sides for databases with rows.
-On cloud Cowork, stage both descriptor file sets with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
+On cloud Cowork, run the CLI copy in the shared folder or stage both descriptor file sets with `device_stage_files` ([cowork-staging](../references/artifact-contract.md#cowork-staging)).
 Only database pairs joined by the internal versioned collection map may be compared without an explicit collection assertion.
 
 ## Default workflow
