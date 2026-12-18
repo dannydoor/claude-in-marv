@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `workflow/reach` reports `byCollection`, `allCollections` with its one-sided share in `notComparable`, and `families`, which counts the AFDB databases as one collection so an accession matches across them.
+
+### Changed
+
+- `workflow/reach` is analysis version 2. Its top-level counts (`exact`, `normalised`, `ambiguous`, `both`, `foldOnly`, `motifOnly`) cover only collections both sides searched; a collection only one side searched is counted in `allCollections`. Its collection data is `reach-v2.json`, `collections-3`.
+
 ## 2.3.2 — 2026-12-15
 
 ### Fixed

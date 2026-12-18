@@ -1,6 +1,6 @@
 {
-  "analysisVersion": 1,
-  "collectionMapVersion": "collections-2",
+  "analysisVersion": 2,
+  "collectionMapVersion": "collections-3",
   "collectionMap": {
     "pdb100": "pdb",
     "pdb_folddisco": "pdb",
@@ -17,5 +17,12 @@
     "BFVD_folddisco": "bfvd",
     "mgnify_esm30": "esm30",
     "esm30_folddisco": "esm30"
+  },
+  "collectionFamilies": {
+    "afdb": [
+      "afdb-uniprot50",
+      "afdb-proteome",
+      "afdb-swissprot"
+    ]
   }
 }

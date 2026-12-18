@@ -29,6 +29,7 @@ Only database pairs joined by the internal versioned collection map may be compa
 3. Run `workflow/reach` with the fold artifact as `--artifact-root` and motif artifact as `--against` ([accepted-flags](../references/analysis-cli.md#accepted-flags)).
 4. If lineage crosses intermediate artifacts, provide each explicitly with `--via`; prefer recorded ancestry over `--assert`.
 5. Verify resolved origin pairs, ancestry chain, exact, normalised, ambiguous, fold-only, motif-only, and shared carrier counts; do not treat exit 0 alone as verification.
+   The top-level counts cover only collections both sides searched; report `summary.byCollection` for each collection, `summary.allCollections` for every collection including one-sided ones, and `summary.families` for a family such as AFDB counted as one ([reach vocabulary](../references/interpretation.md#reach-vocabulary)).
 6. Inspect a small bounded `intersection.tsv` in full or use header-based `awk` filters by `kind` or `matchLevel` for a large table, and print the carriers behind any count or example cited ([TSV query patterns](../references/interpretation.md#tsv-query-patterns)).
 
 Identifier grammar, entry-level eligibility, assembly and chain qualifiers, and unparsed identifiers are defined only in [reach vocabulary](../references/interpretation.md#reach-vocabulary).
@@ -36,6 +37,7 @@ Identifier grammar, entry-level eligibility, assembly and chain qualifiers, and 
 ## Conditional branches
 
 **No comparable database pair.** Report the rosters and why no intersection was attempted.
+If a family in `summary.families` is comparable, report its counts as matches across that family's databases.
 
 **Ambiguous identifiers.** Exclude ambiguous carriers and state which comparison counts they affect.
 
@@ -52,13 +54,14 @@ None; this skill submits, forwards, and mutates nothing.
 
 ## Subcommands
 
-`workflow/reach`, analysis version 1, uses the shared [entry point](../references/analysis-cli.md#entry-point).
+`workflow/reach`, analysis version 2, uses the shared [entry point](../references/analysis-cli.md#entry-point).
 Its output table is defined in [FoldDisco and reach tables](../references/interpretation.md#folddisco-and-reach-tables).
 
 ## Claim limits
 
 Counts are normalised carriers, not rows.
 An entry-level match claims only the PDB entry; claim assembly or chain agreement only when both sides name and share it.
+A family count joins databases of different coverage, so a side-only carrier there may be missing from the other side's database rather than missed by its search.
 State session or user assertions, snapshot skew, ambiguity, and saturation wherever they affect the result ([claim-limits](../references/reporting.md#claim-limits)).
 
 ## Mutation and handoff

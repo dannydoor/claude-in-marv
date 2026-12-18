@@ -186,6 +186,9 @@ A bounded sensitivity analysis may compare a small declared set of variants, but
 ## reach-vocabulary
 
 Carrier `kind` is `exact`, `normalised`, `ambiguous`, `fold-only`, `motif-only`, or `not-comparable`.
+The summary's top-level `exact`, `normalised`, `ambiguous`, `both`, `foldOnly` and `motifOnly` count only collections both sides searched.
+`allCollections` counts every collection, a one-sided collection's carriers as fold-only or motif-only, with how many in `notComparable`; `byCollection` counts each collection with its `comparable` flag.
+`families` counts each family of the versioned collection data, such as `afdb`, as one collection, so an accession matches across its databases; `fold` and `motif` name the member collections each side searched.
 `matchLevel` is `structure` unless the monomer Foldseek–FoldDisco PDB-entry rule applies; entry matches retain assembly, chain, and copy qualifiers.
 For chains, one silent side is `chain-agnostic`, two silent sides have no label, shared values are `chain-agreed`, and disjoint values are `chain-mismatch`.
 For entry-level assemblies, shared values are `assembly-agreed`, while silence or difference is `assembly-agnostic`; structure-level assembly agreement is empty.

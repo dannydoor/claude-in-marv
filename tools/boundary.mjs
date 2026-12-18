@@ -35,7 +35,7 @@ export const SHIP = [
     { label: 'skills/references/<name>.md', test: p => /^skills\/references\/[^/]+\.md$/.test(p) },
     { label: 'analysis/bin/<name>.mjs', test: p => /^analysis\/bin\/[^/]+\.mjs$/.test(p) },
     { label: 'analysis/src/**/<name>.mjs', test: p => /^analysis\/src\/(?:[^/]+\/)*[^/]+\.mjs$/.test(p) },
-    { label: 'analysis/data/reach-v1.json', test: p => p === 'analysis/data/reach-v1.json' },
+    { label: 'analysis/data/reach-v2.json', test: p => p === 'analysis/data/reach-v2.json' },
     { label: 'analysis/data/catalog.json', test: p => p === 'analysis/data/catalog.json' },
     { label: 'vendor/marv-api release files', test: isMcpRuntime },
 ];

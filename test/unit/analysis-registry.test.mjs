@@ -22,7 +22,7 @@ import { tmp } from '../support/temp.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(HERE, '..', '..');
-const REACH_DATA = path.join(ROOT, 'plugin', 'analysis', 'data', 'reach-v1.json');
+const DATA = path.join(ROOT, 'plugin', 'analysis', 'data');
 const pick = (row, keys) => Object.fromEntries(keys.map(key => [key, row[key]]));
 
 test('the public analysis surface loads commands in every group', () => {
@@ -48,7 +48,7 @@ test('taxon selectors are positive numeric NCBI ids', () => {
 test('every command has a runnable versioned contract', () => {
     for (const [name, spec] of Object.entries(SUBCOMMANDS)) {
         assert.equal(spec.name, name);
-        assert.equal(spec.version, 1, `${name}: analysis version`);
+        assert.ok(Number.isInteger(spec.version) && spec.version >= 1, `${name}: analysis version`);
         assert.equal(typeof spec.run, 'function', `${name}: no runner`);
         assert.ok(Array.isArray(spec.roles), `${name}: roles`);
         assert.ok(Array.isArray(spec.options), `${name}: options`);
@@ -57,14 +57,23 @@ test('every command has a runnable versioned contract', () => {
 });
 
 test('reach keeps its collection equivalences as versioned data', () => {
-    const data = JSON.parse(fs.readFileSync(REACH_DATA, 'utf8'));
-    assert.deepEqual(Object.keys(data).sort(), ['analysisVersion', 'collectionMap', 'collectionMapVersion']);
-    assert.equal(data.analysisVersion, 1);
+    const files = fs.readdirSync(DATA).filter(name => /^reach-v\d+\.json$/.test(name));
+    assert.equal(files.length, 1, 'one reach data file');
+    const data = JSON.parse(fs.readFileSync(path.join(DATA, files[0]), 'utf8'));
+    assert.equal(files[0], `reach-v${data.analysisVersion}.json`, 'the file name carries the analysis version');
+    assert.equal(SUBCOMMANDS['workflow/reach'].version, data.analysisVersion);
+    assert.deepEqual(Object.keys(data).sort(),
+        ['analysisVersion', 'collectionFamilies', 'collectionMap', 'collectionMapVersion']);
     assert.match(data.collectionMapVersion, /^collections-\d+$/);
     assert.ok(Object.keys(data.collectionMap).length > 0);
     for (const [database, collection] of Object.entries(data.collectionMap)) {
         assert.ok(database.length > 0);
         assert.ok(typeof collection === 'string' && collection.length > 0, `${database}: no collection`);
+    }
+    const collections = new Set(Object.values(data.collectionMap));
+    for (const [family, members] of Object.entries(data.collectionFamilies)) {
+        assert.ok(members.length > 1, `${family}: a family joins several collections`);
+        for (const member of members) assert.ok(collections.has(member), `${family}: ${member} is not a collection`);
     }
 });
 

@@ -19,10 +19,12 @@ const BOUND = Object.freeze({ carriers: 1000000 });
 // How many refused identifiers the report lists inline.
 const UNPARSED_SAMPLE = 10;
 
-// Fixed collection equivalences used by reach analysis version 1.
-const REACH_DATA = JSON.parse(fs.readFileSync(new URL('../../data/reach-v1.json', import.meta.url), 'utf8'));
+// Fixed collection equivalences, versioned with the reach analysis.
+const REACH_DATA = JSON.parse(fs.readFileSync(new URL('../../data/reach-v2.json', import.meta.url), 'utf8'));
 const COLLECTION_MAP = Object.freeze({ ...REACH_DATA.collectionMap });
 const COLLECTION_MAP_VERSION = REACH_DATA.collectionMapVersion;
+// Collections also reported as one, so an identifier matches across their databases.
+const COLLECTION_FAMILIES = Object.freeze({ ...(REACH_DATA.collectionFamilies ?? {}) });
 
 export const reach = {
     name: 'workflow/reach',
@@ -96,18 +98,8 @@ export const reach = {
             });
         }
 
-        const rows = [];
-        const totals = { exact: 0, normalised: 0, ambiguous: 0, both: 0, foldOnly: 0, motifOnly: 0 };
-        for (const collection of [...new Set([...foldSide.collections.keys(), ...motifSide.collections.keys()])].sort()) {
-            intersectCollection({
-                collection,
-                left: foldSide.collections.get(collection) ?? new Map(),
-                right: motifSide.collections.get(collection) ?? new Map(),
-                comparable: shared.includes(collection),
-                rows,
-                totals,
-            });
-        }
+        const { rows, byCollection, comparable, all, families } = reachTotals(
+            foldSide, motifSide, COLLECTION_FAMILIES);
         rows.sort((a, b) => (a.collection < b.collection ? -1 : a.collection > b.collection ? 1
             : (a.base < b.base ? -1 : a.base > b.base ? 1 : 0)));
 
@@ -144,12 +136,16 @@ export const reach = {
             },
             comparablePairs: pairReport(foldSide, motifSide, shared),
             excludedPairs: excludedReport(foldSide, motifSide, shared),
-            exact: totals.exact,
-            normalised: totals.normalised,
-            ambiguous: totals.ambiguous,
-            both: totals.both,
-            foldOnly: totals.foldOnly,
-            motifOnly: totals.motifOnly,
+            // Headline counts cover only the collections both sides searched.
+            exact: comparable.exact,
+            normalised: comparable.normalised,
+            ambiguous: comparable.ambiguous,
+            both: comparable.both,
+            foldOnly: comparable.foldOnly,
+            motifOnly: comparable.motifOnly,
+            allCollections: all,
+            byCollection,
+            families,
             completeness: { fold: context.completeness, motif: motif.completeness },
         };
         return { summary, tables: { intersection: intersectionTable(rows) } };
@@ -426,6 +422,85 @@ export function intersectCollection({ collection, left, right, comparable, rows,
 }
 
 const byBase = (a, b) => (a.base < b.base ? -1 : a.base > b.base ? 1 : 0);
+
+const emptyTotals = () => ({ exact: 0, normalised: 0, ambiguous: 0, both: 0, foldOnly: 0, motifOnly: 0 });
+const addTotals = (into, from) => {
+    for (const key of Object.keys(into)) into[key] += from[key];
+    return into;
+};
+const SET_FIELDS = ['originals', 'wholeKeys', 'chains', 'assemblies', 'copies', 'stripped', 'databases'];
+
+// One carrier per key across several collections, for counting a family as one collection.
+function mergeCarriers(maps) {
+    const merged = new Map();
+    for (const carriers of maps) {
+        for (const carrier of carriers.values()) {
+            const into = merged.get(carrier.base);
+            if (into === undefined) {
+                const copy = { ...carrier };
+                for (const field of SET_FIELDS) copy[field] = new Set(carrier[field] ?? []);
+                merged.set(carrier.base, copy);
+                continue;
+            }
+            for (const field of SET_FIELDS) for (const value of carrier[field] ?? []) into[field].add(value);
+            into.rows += carrier.rows;
+            if (carrier.nodes !== null && (into.nodes === null || carrier.nodes > into.nodes)) into.nodes = carrier.nodes;
+            if (carrier.rmsd !== null && (into.rmsd === null || carrier.rmsd < into.rmsd)) into.rmsd = carrier.rmsd;
+        }
+    }
+    return merged;
+}
+
+/**
+ * Counts per collection, over the collections both sides searched, over every collection (one-sided
+ * carriers counted as fold-only or motif-only), and for each family of collections taken as one.
+ */
+export function reachTotals(foldSide, motifSide, families = {}) {
+    const rows = [];
+    const byCollection = [];
+    for (const collection of [...new Set([...foldSide.collections.keys(), ...motifSide.collections.keys()])].sort()) {
+        const left = foldSide.collections.get(collection);
+        const right = motifSide.collections.get(collection);
+        const comparable = left !== undefined && right !== undefined;
+        const totals = emptyTotals();
+        intersectCollection({
+            collection, left: left ?? new Map(), right: right ?? new Map(), comparable, rows, totals,
+        });
+        byCollection.push({ collection, comparable, ...totals });
+    }
+    const oneSided = byCollection.filter(entry => !entry.comparable);
+    const all = {
+        ...byCollection.reduce(addTotals, emptyTotals()),
+        notComparable: {
+            fold: oneSided.reduce((sum, entry) => sum + entry.foldOnly, 0),
+            motif: oneSided.reduce((sum, entry) => sum + entry.motifOnly, 0),
+        },
+    };
+    const merged = [];
+    for (const [family, members] of Object.entries(families)) {
+        const fold = members.filter(name => foldSide.collections.has(name));
+        const motif = members.filter(name => motifSide.collections.has(name));
+        if (fold.length === 0 && motif.length === 0) continue;
+        const comparable = fold.length > 0 && motif.length > 0;
+        const totals = emptyTotals();
+        intersectCollection({
+            collection: family,
+            left: mergeCarriers(fold.map(name => foldSide.collections.get(name))),
+            right: mergeCarriers(motif.map(name => motifSide.collections.get(name))),
+            comparable,
+            rows: [],
+            totals,
+        });
+        merged.push({ family, fold, motif, comparable, ...totals });
+    }
+    return {
+        rows,
+        byCollection,
+        comparable: byCollection.filter(entry => entry.comparable).reduce(addTotals, emptyTotals()),
+        all,
+        families: merged,
+    };
+}
 
 // Chain agreement is reported, never assumed.
 function chainAgreement(left, right) {
